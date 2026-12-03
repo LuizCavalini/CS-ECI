@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Arquivo Vivo da ECI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A história da Engenharia de Computação e Informação da UFRJ contada por quem viveu o curso. Projeto de extensão de Computadores e Sociedade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: caderno de laboratório — coluna de leitura + um "analisador lógico" que mostra 23 anos de curso como sinais digitais */
+:root{
+  --bg:#F3F5F9;        /* papel com viés azul */
+  --panel:#FFFFFF;
+  --ink:#121729;
+  --muted:#556079;
+  --rule:#D6DCE8;
+  --accent:#2347C9;    /* azul de caneta técnica */
+  --signal:#C77700;    /* âmbar de traço de osciloscópio */
+  --alunos:#1C8A6A;    /* trilha estudantil */
+  --doubt:#9A5BC4;     /* "a confirmar" */
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1220;--panel:#161B2D;--ink:#E7EAF3;--muted:#9AA4BE;--rule:#2A3150;
+    --accent:#8FA6FF;--signal:#F2B33D;--alunos:#4FD1A5;--doubt:#C69BEA;color-scheme:dark
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1220;--panel:#161B2D;--ink:#E7EAF3;--muted:#9AA4BE;--rule:#2A3150;
+  --accent:#8FA6FF;--signal:#F2B33D;--alunos:#4FD1A5;--doubt:#C69BEA;color-scheme:dark
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+  background-size:32px 32px;background-attachment:fixed;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.05;margin:0}
+h2{font-size:clamp(2rem,4.6vw,3.2rem);font-variation-settings:"wdth" 75;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.2rem;font-weight:700;font-variation-settings:"wdth" 90}
+p{margin:0}
+.lab{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prose{max-width:65ch}
+.prose p+p{margin-top:.9em}
+
+/* nav */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;padding-block:10px}
+nav.top .brand{font-family:var(--mono);font-weight:500;font-size:.85rem;color:var(--ink);text-decoration:none;margin-right:auto}
+nav.top .brand b{color:var(--signal);font-weight:500}
+nav.top a.l{font-family:var(--mono);font-size:.78rem;color:var(--muted);text-decoration:none}
+nav.top a.l:hover{color:var(--accent)}
+
+/* hero */
+header.hero{padding-block:56px 28px}
+.hero h1{font-size:clamp(2.6rem,8.5vw,6.4rem);font-weight:800;font-variation-settings:"wdth" 68;letter-spacing:-.02em;line-height:.92}
+.hero h1 span{display:block;color:var(--accent);font-variation-settings:"wdth" 125;font-weight:400;font-size:.36em;letter-spacing:0;line-height:1.2;margin-top:.5em}
+.hero .lede{margin-top:22px;font-size:1.15rem;max-width:60ch;color:var(--ink)}
+.hero .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px}
+
+/* analisador lógico */
+.scope{margin:34px 0 0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:18px 0 12px}
+.scope-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px;padding-inline:18px;margin-bottom:8px}
+.scope-scroll{overflow-x:auto;padding-inline:8px}
+.scope svg{display:block;min-width:760px;width:100%;height:auto}
+.scope svg text{font-family:var(--mono);fill:var(--ink)}
+.scope .note{padding-inline:18px;margin-top:6px;font-size:.85rem;color:var(--muted)}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap}
+.key{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.sw{width:14px;height:10px;border-radius:2px;display:inline-block}
+
+section,header.hero{scroll-margin-top:56px}
+section{padding-block:64px;border-top:1px solid var(--rule)}
+.sec-head{display:grid;gap:12px;margin-bottom:30px}
+
+/* três terços */
+.thirds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.third{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:18px;display:grid;gap:10px;align-content:start}
+.third .code{font-family:var(--mono);font-size:1.6rem;font-weight:500;color:var(--accent);letter-spacing:.04em}
+.third .who{font-weight:600}
+.third p{font-size:.95rem;color:var(--muted)}
+.bar{display:flex;height:12px;border-radius:2px;overflow:hidden;margin-top:18px}
+.bar i{flex:1}
+.bar i:nth-child(1){background:var(--muted)}
+.bar i:nth-child(2){background:var(--accent)}
+.bar i:nth-child(3){background:var(--signal)}
+.def{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+blockquote{margin:0}
+.pull{font-family:var(--display);font-variation-settings:"wdth" 85;font-size:1.45rem;line-height:1.25;font-weight:600}
+.pull cite{display:block;margin-top:12px;font-family:var(--mono);font-style:normal;font-size:.78rem;color:var(--muted);font-weight:400}
+
+/* linha do tempo como log de commits */
+.log{list-style:none;margin:0;padding:0;position:relative}
+.log::before{content:"";position:absolute;left:86px;top:6px;bottom:6px;width:2px;background:var(--rule)}
+.log li{display:grid;grid-template-columns:72px 30px minmax(0,1fr);gap:0 0;padding-block:12px}
+.log .yr{font-family:var(--mono);font-size:.95rem;font-weight:500;text-align:right;padding-right:6px;padding-top:2px;font-variant-numeric:tabular-nums}
+.log .dot{position:relative}
+.log .dot::after{content:"";position:absolute;left:9px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--panel);border:3px solid var(--c,var(--accent))}
+.log li[data-k="alunos"]{--c:var(--alunos)}
+.log li[data-k="contexto"]{--c:var(--muted)}
+.log li[data-k="duvida"]{--c:var(--doubt)}
+.log .body{display:grid;gap:4px;min-width:0}
+.log .body h3{font-size:1.12rem}
+.log .body p{color:var(--muted);font-size:.97rem;max-width:62ch}
+.src{font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;color:var(--muted)}
+.src .tag{display:inline-block;border:1px solid currentColor;border-radius:2px;padding:0 5px;margin-right:6px;text-transform:uppercase}
+.src .tag.conf{color:var(--doubt)}
+
+/* vaga-lume */
+.firefly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.eras{display:grid;gap:12px}
+.era{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--alunos);border-radius:4px;padding:14px 16px;display:grid;gap:4px}
+.era.off{border-left-color:var(--rule);opacity:.85}
+.era .lab{color:var(--alunos)}
+.era.off .lab{color:var(--muted)}
+.era p{font-size:.95rem;color:var(--muted)}
+
+/* vozes */
+.voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.voice{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:20px;display:grid;gap:14px;align-content:space-between}
+.voice q{font-size:1.06rem;line-height:1.5;quotes:"“" "”"}
+.voice .who{display:grid;gap:2px}
+.voice .who b{font-family:var(--display);font-variation-settings:"wdth" 90;font-size:1.05rem}
+.voice .who span{font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.voice.wide{grid-column:1/-1}
+
+/* mitos */
+.myths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.myth{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:18px;display:grid;gap:10px;align-content:start}
+.myth h3{font-size:1.15rem}
+.verdict{justify-self:start;font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:2px;border:1.5px solid}
+.v-mito{color:#C2412D;border-color:currentColor}
+.v-parte{color:var(--signal);border-color:currentColor}
+.v-verdade{color:var(--alunos);border-color:currentColor}
+.v-aberto{color:var(--doubt);border-color:currentColor}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v-mito{color:#FF8A74}}
+:root[data-theme="dark"] .v-mito{color:#FF8A74}
+.myth p{color:var(--muted);font-size:.95rem}
+
+/* guia */
+.guide{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;counter-reset:g}
+.guide li{padding:16px 0;border-bottom:1px solid var(--rule);display:grid;gap:4px}
+.guide li h3{font-size:1.08rem}
+.guide li p{color:var(--muted);font-size:.95rem}
+.guide li .src{margin-top:2px}
+
+/* pistas */
+.open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.box{border:1.5px dashed var(--doubt);border-radius:6px;padding:18px;display:grid;gap:10px;align-content:start;background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.box h3{color:var(--doubt)}
+.box ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.95rem}
+.box li::marker{color:var(--doubt)}
+.contrib{margin-top:22px;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.contrib pre{margin:0;font-family:var(--mono);font-size:.82rem;background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;overflow-x:auto}
+
+/* ---- interação ---- */
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--signal);transition:width .1s linear}
+nav.top a.l.on{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px}
+.kbd-hint{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 5px;background:var(--panel)}
+.scope svg{cursor:crosshair;touch-action:pan-y}
+.scope svg:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.readout{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px 20px;align-items:baseline;margin:8px 18px 0;padding:12px 14px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);font-family:var(--mono);font-size:.8rem}
+.readout .yr{font-size:1.6rem;font-weight:500;color:var(--signal);font-variant-numeric:tabular-nums;grid-row:span 2}
+.readout .k{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.readout .v{color:var(--ink)}
+.readout .v.on{color:var(--alunos);font-weight:500}
+.readout .v.doubt{color:var(--doubt)}
+.readout .ev{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border-top:1px dashed var(--rule);padding-top:8px;color:var(--muted)}
+.linkbtn{font:inherit;font-family:var(--mono);font-size:.78rem;color:var(--accent);background:none;border:1px solid var(--accent);border-radius:3px;padding:2px 8px;cursor:pointer}
+.linkbtn:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{font-family:var(--mono);font-size:.76rem;padding:5px 12px;border:1px solid var(--rule);background:var(--panel);color:var(--muted);border-radius:999px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);font-weight:500}
+.log li.flash .body{animation:flash 1.8s ease-out}
+@keyframes flash{0%{background:color-mix(in srgb,var(--signal) 30%,transparent)}100%{background:transparent}}
+.log .body{border-radius:4px;padding:2px 6px;margin-left:-6px}
+.decoder{margin-top:26px;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:center}
+.decoder label{display:grid;gap:8px}
+.decoder input{font-family:var(--mono);font-size:1.3rem;padding:8px 12px;border:1.5px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);width:100%;max-width:240px;text-transform:uppercase;letter-spacing:.06em}
+.decoder input:focus{outline:none;border-color:var(--accent)}
+.dec-out{min-height:3.2em;display:grid;gap:4px}
+.dec-out b{font-family:var(--display);font-variation-settings:"wdth" 90;font-size:1.2rem}
+.dec-out span{color:var(--muted);font-size:.93rem}
+.dec-out .tagline{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-family:var(--mono);font-size:.76rem}
+.dec-out .ementa{color:var(--ink);font-size:.95rem;line-height:1.5;margin-top:4px}
+.dec-out .ementa em{font-style:normal;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.badge{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;border:1px solid currentColor;border-radius:2px;padding:0 5px}
+.badge.ok{color:var(--alunos)}
+.badge.chk{color:var(--doubt)}
+.dec-out .ex{margin-top:4px}
+.decoder input{text-transform:none}
+.decoder{grid-template-columns:minmax(0,1fr)!important;align-items:start}
+.decoder label{grid-template-columns:minmax(0,1fr)}
+.per{display:grid;gap:10px;border-top:1px dashed var(--rule);padding-top:12px}
+.per-tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.per-tabs .lab{margin-right:6px}
+.per-tabs button{font-family:var(--mono);font-size:.78rem;min-width:36px;padding:3px 8px;border:1px solid var(--rule);background:var(--bg);color:var(--muted);border-radius:3px;cursor:pointer}
+.per-tabs button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:500}
+.per-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.per-list button{text-align:left;font:inherit;font-size:.88rem;display:grid;gap:0;padding:7px 10px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer}
+.per-list button span{font-family:var(--mono);font-size:.7rem;color:var(--accent)}
+.per-list button:hover,.per-list button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
+.dec-out{min-height:5em}
+
+.ex{display:flex;gap:6px;flex-wrap:wrap}
+.ex button{font-family:var(--mono);font-size:.74rem;padding:2px 8px;border:1px dashed var(--rule);background:none;color:var(--muted);border-radius:3px;cursor:pointer}
+.ex button:hover{color:var(--accent);border-color:var(--accent)}
+.ff{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;align-items:center}
+.ff svg{width:96px;height:72px;display:block}
+.ff .glow{transition:opacity .35s ease,transform .35s ease;transform-origin:68px 40px}
+.ff.dark .glow{opacity:.06;transform:scale(.6)}
+.ff .yr{font-family:var(--mono);font-size:1.5rem;font-weight:500;font-variant-numeric:tabular-nums}
+.ff .st{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.ff input{grid-column:1/-1;width:100%;accent-color:var(--alunos)}
+.ff .ticks{grid-column:1/-1;display:flex;justify-content:space-between;font-family:var(--mono);font-size:.68rem;color:var(--muted);margin-top:-6px}
+.era{cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.era.active{box-shadow:0 0 0 2px var(--alunos);transform:translateX(4px)}
+.era.off.active{box-shadow:0 0 0 2px var(--muted)}
+.quizbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.score{font-family:var(--mono);font-size:.85rem}
+.score b{color:var(--accent);font-size:1.1rem}
+.qbtns{display:flex;gap:8px;flex-wrap:wrap}
+.qbtn{font-family:var(--mono);font-size:.78rem;padding:6px 12px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer}
+.qbtn:hover:not(:disabled){border-color:var(--accent)}
+.qbtn:disabled{cursor:default;opacity:.55}
+.qbtn.right{border-color:var(--alunos);color:var(--alunos);opacity:1}
+.qbtn.wrong{border-color:#C2412D;color:#C2412D;opacity:1}
+.myth .result{font-family:var(--mono);font-size:.78rem}
+.myth.answered{border-color:color-mix(in srgb,var(--ink) 25%,var(--rule))}
+.guide li{grid-template-columns:auto minmax(0,1fr);column-gap:12px}
+.guide li>*:not(.chk){grid-column:2}
+.guide .chk{grid-row:1/span 3;margin-top:3px;width:20px;height:20px;accent-color:var(--alunos);cursor:pointer}
+.guide li.done h3{text-decoration:line-through;text-decoration-color:var(--alunos);text-decoration-thickness:2px}
+.guide-count{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.guide-count b{color:var(--alunos)}
+@media (max-width:860px){.decoder{grid-template-columns:minmax(0,1fr)}.readout{grid-template-columns:auto minmax(0,1fr)}.readout .yr{grid-row:span 3}}
+
+.museum-cta{margin-top:22px;display:inline-grid;gap:4px;padding:14px 18px;border:1.5px solid var(--signal);border-radius:8px;background:color-mix(in srgb,var(--signal) 10%,var(--panel));color:var(--ink);text-decoration:none;max-width:520px}
+.museum-cta b{font-family:var(--display);font-variation-settings:"wdth" 85;font-size:1.35rem}
+.museum-cta b::after{content:" →";color:var(--signal)}
+.museum-cta span:last-child{color:var(--muted);font-size:.95rem}
+.museum-cta:hover{background:color-mix(in srgb,var(--signal) 18%,var(--panel))}
+nav.top a.museu-l{color:var(--signal)}
+footer{padding-block:40px 60px;border-top:1px solid var(--rule);font-size:.88rem;color:var(--muted)}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+footer ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:4px}
+
+@media (max-width:860px){
+  .thirds,.open{grid-template-columns:minmax(0,1fr)}
+  .def,.firefly,.voices,.myths,.guide,footer .cols,.contrib{grid-template-columns:minmax(0,1fr)}
+  .voice.wide{grid-column:auto}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .log::before{left:62px}
+  .log li{grid-template-columns:50px 26px minmax(0,1fr)}
+  .log .yr{font-size:.82rem}
+  .log .dot::after{left:6px}
+  nav.top a.l{font-size:.72rem}
+}
+</style>
+</head>
+<body>
+
+
+<nav class="top" aria-label="Seções">
+  <div class="wrap">
+    <a class="brand" href="#inicio">eci<b>@</b>ufrj:~/historia</a>
+    <a class="l museu-l" href="../index.html">museu 3D ↗</a>
+    <a class="l" href="#curso">o curso</a>
+    <a class="l" href="#linha">linha do tempo</a>
+    <a class="l" href="#gremio">grêmio</a>
+    <a class="l" href="#vozes">vozes</a>
+    <a class="l" href="#mitos">mitos</a>
+    <a class="l" href="#calouro">calouro</a>
+    <a class="l" href="#pistas">pistas</a>
+    <span class="kbd-hint" aria-hidden="true"><kbd>←</kbd> <kbd>→</kbd> seções</span>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <p class="lab">Projeto de extensão · Computadores e Sociedade · UFRJ · 2026</p>
+    <h1 style="margin-top:14px">Engenharia de Computação e Informação
+      <span>23 anos de curso, contados por quem esteve lá</span></h1>
+    <p class="lede">O projeto pedagógico original da ECI só existia em papel, arquivado na Pró-Reitoria. Foi digitalizado às pressas na pandemia. O resto da história (quem fundou o grêmio, como surgiu a salinha, por que a grade é do jeito que é) estava só na memória das pessoas. Este é o começo de um arquivo para calouros, vestibulandos e quem mais quiser entender o curso.</p>
+    <div class="meta">
+      <span class="lab">5 entrevistas</span>
+      <span class="lab">1 documento fundador</span>
+      <span class="lab">1 wiki estudantil</span>
+      <span class="lab">MVP · versão 0.1</span>
+    </div>
+    <a class="museum-cta" href="../index.html">
+      <span class="lab">Você está no modo leitura</span>
+      <b>Voltar ao Museu da ECI em 3D</b>
+      <span>Ande com um boneco por seis salas, leia as vitrines e converse com quem viveu o curso.</span>
+    </a>
+
+    <figure class="scope" aria-labelledby="scope-cap">
+      <div class="scope-head">
+        <p class="lab" id="scope-cap">Analisador lógico · ECI 2003–2026</p>
+        <div class="legend" aria-hidden="true">
+          <span class="key"><i class="sw" style="background:var(--accent)"></i>institucional</span>
+          <span class="key"><i class="sw" style="background:var(--alunos)"></i>alunos</span>
+          <span class="key"><i class="sw" style="background:var(--doubt)"></i>a confirmar</span>
+        </div>
+      </div>
+      <div class="scope-scroll"><svg id="scope" viewBox="0 0 1000 250" role="img" aria-label="Diagrama de tempo de 2003 a 2026 com três sinais: currículo, coordenação do curso e grêmio estudantil, que liga e desliga ao longo dos anos."></svg></div>
+      <div class="readout" id="readout" aria-live="polite"></div>
+      <p class="note">Leia como um diagrama de tempo de Sistemas Digitais. Passe o mouse ou o dedo sobre o diagrama (ou clique nele e use as setas) para mover o cursor e ler o estado do curso em cada ano.</p>
+    </figure>
+  </div>
+</header>
+
+<section id="curso">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="lab">Para quem está escolhendo</p>
+      <h2>Um curso montado por três casas</h2>
+      <p class="prose">A ECI é da Escola Politécnica, mas não tem departamento próprio. Ela fica vinculada ao Departamento de Eletrônica (DEL) e é oferecida em parceria com a COPPE, o instituto de pós-graduação em engenharia. Na prática, quem coordenou o curso descreve a grade como dividida em três terços. Dá para saber de onde vem cada disciplina pelo código.</p>
+    </div>
+    <div class="thirds">
+      <div class="third">
+        <span class="code">MAC · FIT · IQG</span>
+        <span class="who">Institutos de Matemática, Física e Química</span>
+        <p>O ciclo básico: cálculos, físicas, química. São as "disciplinas de serviço", as mesmas de todas as engenharias.</p>
+      </div>
+      <div class="third">
+        <span class="code">EEL</span>
+        <span class="who">Departamento de Eletrônica (Poli)</span>
+        <p>Circuitos lógicos, sistemas digitais, arquitetura de computadores. É aqui que você aprende como o software vira elétron.</p>
+      </div>
+      <div class="third">
+        <span class="code">COS · COE · COC · COP</span>
+        <span class="who">COPPE: PESC, PEE e Produção</span>
+        <p>Algoritmos, grafos, banco de dados, redes, sistemas distribuídos. O PESC sozinho oferece cerca de um quarto das disciplinas. A Engenharia de Produção entra com empreendedorismo e gestão.</p>
+      </div>
+    </div>
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="src" style="margin-top:8px"><span class="tag">entrevista</span>Henrique Cukierman, coordenador 2012–2014 · <span class="tag">documento</span>palestra de boas-vindas da ECI, PESC, 2020</p>
+
+    <div class="decoder">
+      <label for="dec-in"><span class="lab">Decodificador de disciplina</span>
+        <span style="color:var(--muted);font-size:.92rem">Busque pelo código do histórico ou pelo nome da matéria.</span>
+        <input id="dec-in" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="EEL580 ou grafos" value="EEL580">
+      </label>
+      <div style="display:grid;gap:10px">
+        <div class="dec-out" id="dec-out" aria-live="polite"></div>
+        <div class="per"><div class="per-tabs" id="per-tabs" role="group" aria-label="Período"></div><div class="per-list" id="per-list"></div></div>
+      </div>
+    </div>
+
+    <div class="def">
+      <blockquote class="pull">
+        “A ECI é feita para você produzir software de qualidade. Não dá para fazer isso sem entender como ele vai ser executado. E o software existe para atender seres humanos, por isso as matérias que parecem de humanas.”
+        <cite>Pedro Cruz · aluno desde 2010, hoje professor do curso</cite>
+      </blockquote>
+      <div class="prose" style="display:grid;gap:14px">
+        <p><strong>Em uma frase, segundo quem se formou:</strong> “Você vai aprender todas as bases da computação e um pouco de cada área.” (Pedro Siqueira, egresso 2025)</p>
+        <p><strong>O aviso que todo veterano dá:</strong> antes de ser computação, é engenharia. Tem cálculo, física e química no começo, e é ralação. A recompensa vem depois, na capacidade de construir e liderar projetos.</p>
+        <p><strong>Na voz de um professor, guardada pela wiki:</strong> “Vocês têm que saber criar um banco de dados, não usar um.” É a diferença entre a ECI e um curso focado em ferramentas.</p>
+        <p><strong>ECI ou Eletrônica?</strong> As duas dividem muitas aulas, mas a ECI dá menos ênfase à eletrônica e mais a computação e dados. Como a ECI tem poucas vagas, há quem entre por Eletrônica e Computação e depois se transfira.</p>
+        <p><strong>O que diz o projeto de 2003:</strong> o curso nasceu para formar gente na “Tecnologia da Informação Digital”, juntando computação (hardware e software) com gestão da informação. Daí o “e Informação” no nome.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="linha">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="lab">git log --reverse</p>
+      <h2>Linha do tempo</h2>
+      <p class="prose">Montada a partir do projeto pedagógico e das entrevistas. Cada evento indica de onde veio a informação. Os marcados <span style="color:var(--doubt);font-weight:600">em roxo</span> ainda precisam ser confirmados em documentos.</p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar eventos">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">todos</button>
+      <button class="chip" type="button" data-f="inst" aria-pressed="false"><i style="background:var(--accent)"></i>institucional</button>
+      <button class="chip" type="button" data-f="alunos" aria-pressed="false"><i style="background:var(--alunos)"></i>alunos</button>
+      <button class="chip" type="button" data-f="contexto" aria-pressed="false"><i style="background:var(--muted)"></i>contexto</button>
+      <button class="chip" type="button" data-f="duvida" aria-pressed="false"><i style="background:var(--doubt)"></i>a confirmar</button>
+    </div>
+    <ol class="log">
+      <li data-k="contexto"><span class="yr">1998</span><span class="dot"></span><div class="body">
+        <h3>Governo federal cria a GED</h3>
+        <p>A Gratificação de Estímulo à Docência (Lei 9.678) passa a compor o salário de professores federais conforme a atividade de ensino. Uma versão que circula no curso liga a GED à criação de novas graduações na COPPE. Ver “Pistas”.</p>
+        <p class="src"><span class="tag">lei</span>Lei nº 9.678/1998 · <span class="tag conf">hipótese</span>a relação com a ECI é relato oral</p></div></li>
+      <li><span class="yr">2003</span><span class="dot"></span><div class="body">
+        <h3>Conselho Universitário aprova o curso</h3>
+        <p>Em 10 de julho, o CONSUNI aprova a ECI, concebida pela Escola Politécnica com unidades da Poli e da COPPE no Centro de Tecnologia.</p>
+        <p class="src"><span class="tag">documento</span>Projeto Pedagógico do Curso (PPC)</p></div></li>
+      <li><span class="yr">2004</span><span class="dot"></span><div class="body">
+        <h3>Edilberto Strauss assume a coordenação</h3>
+        <p>Primeiro coordenador, à frente do curso até 2009, durante a implantação.</p>
+        <p class="src"><span class="tag">perfil</span>currículo do professor · <span class="tag">entrevista</span>Henrique Cukierman</p></div></li>
+      <li data-k="duvida"><span class="yr">2005</span><span class="dot"></span><div class="body">
+        <h3>O curso começa a funcionar</h3>
+        <p>Primeiras turmas em sala. Ano exato e tamanho da primeira turma a confirmar.</p>
+        <p class="src"><span class="tag">entrevista</span>Henrique Cukierman · <span class="tag conf">a confirmar</span></p></div></li>
+      <li data-k="alunos"><span class="yr">2008</span><span class="dot"></span><div class="body">
+        <h3>A onda das startups</h3>
+        <p>Entre 2008 e 2010, muitos alunos fundam empresas. A INOA nasce de uma iniciação científica com um professor da Produção e vira guarda-chuva para projetos de outros alunos.</p>
+        <p class="src"><span class="tag">entrevista</span>Henrique Cukierman, Pedro Cruz</p></div></li>
+      <li data-k="duvida"><span class="yr">2009</span><span class="dot"></span><div class="body">
+        <h3>Prof. Rezende assume e começa a reforma curricular</h3>
+        <p>Vindo do Programa de Engenharia Elétrica da COPPE (depois PESC), conduz a primeira reforma da grade. Mexer em disciplina obrigatória na UFRJ leva anos.</p>
+        <p class="src"><span class="tag">entrevista</span>Henrique Cukierman · <span class="tag conf">datas a confirmar</span></p></div></li>
+      <li><span class="yr">2012</span><span class="dot"></span><div class="body">
+        <h3>Nova grade aprovada</h3>
+        <p>A reforma é aprovada no fim da gestão Rezende. É, com ajustes em eletivas, a grade que os alunos cursam até hoje.</p>
+        <p class="src"><span class="tag">entrevista</span>Henrique Cukierman</p></div></li>
+      <li data-k="alunos"><span class="yr">2012</span><span class="dot"></span><div class="body">
+        <h3>Grêmio fundado, caravana ao CSBC</h3>
+        <p>Alunos escrevem o primeiro estatuto do grêmio. Com verba da coordenação, 30 a 40 alunos vão juntos ao Congresso da Sociedade Brasileira de Computação, em Curitiba. Os alunos também ganham contas de rede e Wi-Fi no Bloco H, negociados com o PESC.</p>
+        <p class="src"><span class="tag">entrevista</span>Pedro Cruz (signatário do estatuto), Henrique Cukierman</p></div></li>
+      <li><span class="yr">2012</span><span class="dot"></span><div class="body">
+        <h3>Henrique Cukierman coordena (2012–2014)</h3>
+        <p>Palestras de ex-alunos empreendedores para auditórios de 100 a 120 alunos, mais eletivas, e uma disciplina de jogos com alunos e professor da Escola de Belas Artes na mesma sala.</p>
+        <p class="src"><span class="tag">entrevista</span>Henrique Cukierman</p></div></li>
+      <li data-k="alunos"><span class="yr">2014</span><span class="dot"></span><div class="body">
+        <h3>O grêmio se apaga</h3>
+        <p>Os fundadores saem para intercâmbio pelo Ciência sem Fronteiras e se formam. Os problemas que motivaram o grêmio estavam resolvidos, e ninguém assume.</p>
+        <p class="src"><span class="tag">entrevista</span>Pedro Cruz, Pedro Xavier</p></div></li>
+      <li data-k="alunos"><span class="yr">2017</span><span class="dot"></span><div class="body">
+        <h3>Nasce o Fluxograma da Grade</h3>
+        <p>Um aluno da ECI cria um fluxograma interativo para cada um acompanhar sua trajetória na grade. O projeto passa de turma em turma e é mantido pelo grêmio até hoje.</p>
+        <p class="src"><span class="tag">repositório</span>gremio-eci/grade, Carlos Eduardo Marciano</p></div></li>
+      <li data-k="alunos"><span class="yr">2019</span><span class="dot"></span><div class="body">
+        <h3>Primeira refundação</h3>
+        <p>Um grupo de alunos lê o estatuto antigo, faz eleição por formulário com o DRE de cada aluno e marca reuniões com a coordenação. Pauta principal: reformular a grade e flexibilizar as eletivas. Outra bandeira da gestão: o curso precisa reconhecer o aluno que trabalha, inclusive nas regras de estágio.</p>
+        <p class="src"><span class="tag">entrevista</span>Pedro Xavier · <span class="tag">wiki</span>Wiki do Grêmio de ECI</p></div></li>
+      <li data-k="alunos"><span class="yr">2020</span><span class="dot"></span><div class="body">
+        <h3>O grêmio lança a Wiki de ECI</h3>
+        <p>Em janeiro, um site colaborativo no GitHub reúne matérias, professores, tutoriais e dicas de sobrevivência no Fundão. O curso já tinha tido uma wiki antes, mas ela sumiu quando o servidor que a hospedava foi desligado. Desta vez, a escolha foi um lugar que não dependesse de ninguém manter um servidor ligado.</p>
+        <p class="src"><span class="tag">wiki</span>Wiki do Grêmio de ECI (README)</p></div></li>
+      <li data-k="alunos"><span class="yr">2020</span><span class="dot"></span><div class="body">
+        <h3>A pandemia interrompe tudo</h3>
+        <p>Aulas remotas, grêmio em pausa, o PPC digitalizado às pressas a partir do papel.</p>
+        <p class="src"><span class="tag">entrevista</span>Pedro Xavier · <span class="tag">documento</span>nota no PPC</p></div></li>
+      <li data-k="alunos"><span class="yr">2020</span><span class="dot"></span><div class="body">
+        <h3>Editatona: um mutirão em plena quarentena</h3>
+        <p>De 24 a 26 de abril, alunos escrevem a wiki juntos pela internet, depois de uma aula de git ao vivo. O prêmio para quem mais contribuísse: adesivos e uma tampa de câmera.</p>
+        <p class="src"><span class="tag">wiki</span>Wiki do Grêmio de ECI, página “Editatona Wiki 2020”</p></div></li>
+      <li data-k="alunos"><span class="yr">2023</span><span class="dot"></span><div class="body">
+        <h3>A salinha da ECI e a segunda refundação</h3>
+        <p>O PESC cede uma sala ociosa aos alunos de graduação. Para gerir chave, horários e regras, os alunos refundam o grêmio, com novo estatuto. A sala quase foi parar no Bloco I antes de se firmar onde está.</p>
+        <p class="src"><span class="tag">entrevista</span>Pedro Siqueira (presidente 2023–24), Leonardo Nunes</p></div></li>
+      <li data-k="alunos"><span class="yr">2026</span><span class="dot"></span><div class="body">
+        <h3>Grêmio ativo, história em construção</h3>
+        <p>Vôlei, pelada da ECI e a salinha cheia. Alunos de Computadores e Sociedade começam a registrar a história do curso.</p>
+        <p class="src"><span class="tag">este projeto</span></p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="gremio">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="lab">Organização estudantil</p>
+      <h2>O grêmio vaga-lume</h2>
+      <p class="prose">Três entrevistados, de épocas diferentes, contaram a mesma história sem combinar: o grêmio da ECI acende quando há um problema concreto e se apaga quando ele é resolvido.</p>
+    </div>
+    <div class="firefly">
+      <div class="prose" style="display:grid;gap:22px">
+        <blockquote class="pull">“O grêmio teve uma existência cíclica. Ele era meio vaga-lume: ligava, desligava, ligava, desligava.”
+          <cite>Henrique Cukierman · coordenador 2012–2014</cite></blockquote>
+        <blockquote class="pull" style="font-size:1.2rem">“Se não tem ninguém para tocar o grêmio, é porque ele não faz sentido. Se alguém volta a tocar, é porque houve necessidade de novo.”
+          <cite>Um dos fundadores de 2012, lembrado por Pedro Cruz</cite></blockquote>
+        <p>A geração de 2023 quis quebrar o ciclo. Além de cobrar disciplinas e salas, o grêmio passou a cuidar da convivência: a salinha, os jogos, a caneca. A aposta é que uma cultura em comum mantém a luz acesa mesmo quando não há crise.</p>
+        <p style="color:var(--muted)">Um detalhe pouco conhecido: o grêmio é uma entidade informal. Quem representa a ECI oficialmente é o CAENG, o centro acadêmico de quase todas as engenharias da Poli, com mais de 5 mil alunos. O grêmio existe para o que o CAENG não alcança: os problemas de um curso pequeno e a integração da turma.</p>
+      </div>
+      <div class="eras">
+        <div class="ff" id="ff">
+          <svg viewBox="0 0 96 72" aria-hidden="true">
+            <defs><radialGradient id="ffg"><stop offset="0" style="stop-color:var(--signal);stop-opacity:.95"/><stop offset="1" style="stop-color:var(--signal);stop-opacity:0"/></radialGradient></defs>
+            <circle class="glow" cx="68" cy="40" r="26" fill="url(#ffg)"/>
+            <ellipse cx="66" cy="40" rx="11" ry="8" style="fill:var(--signal)" class="glow"/>
+            <ellipse cx="40" cy="38" rx="17" ry="9" style="fill:var(--ink)"/>
+            <circle cx="22" cy="36" r="7" style="fill:var(--ink)"/>
+            <path d="M34 30 Q30 12 46 16 Q44 26 40 31 Z M42 31 Q48 10 60 18 Q54 27 46 32 Z" style="fill:var(--muted)" fill-opacity=".45"/>
+            <path d="M18 31 L10 22 M20 30 L16 19" stroke="var(--ink)" stroke-width="1.5" fill="none"/>
+          </svg>
+          <div><div class="yr" id="ff-yr">2026</div><div class="st" id="ff-st"></div></div>
+          <input type="range" id="ff-range" min="2010" max="2026" step="1" value="2026" aria-label="Ano">
+          <div class="ticks" aria-hidden="true"><span>2010</span><span>2014</span><span>2018</span><span>2022</span><span>2026</span></div>
+        </div>
+        <div class="era"><span class="lab">Aceso · 2012–2014</span><h3>Nasce para integrar e resolver falta de matéria</h3><p>Curso novo, entrada uma vez por ano, poucas eletivas, sem rede no Bloco H. A turma mal se conhecia. O coordenador da época incentiva: “vocês têm que ter capacidade política de proposição, de contestação, de negociação.”</p></div>
+        <div class="era off"><span class="lab">Apagado · 2014–2019</span><h3>Problemas resolvidos, fundadores fora</h3><p>Intercâmbio, formatura e nenhuma pauta urgente.</p></div>
+        <div class="era"><span class="lab">Aceso · 2019–2020</span><h3>Eleição, pauta curricular e uma wiki</h3><p>Estatuto relido, diretoria eleita, reuniões com a coordenação, recepção de calouros e a Wiki de ECI no ar.</p></div>
+        <div class="era off"><span class="lab">Apagado · 2020–2023</span><h3>Pandemia</h3><p>Sem campus, sem grêmio.</p></div>
+        <div class="era"><span class="lab">Aceso · 2023–hoje</span><h3>A salinha como motivo</h3><p>Uma sala cedida pelo PESC precisava de quem a gerisse. Dela nasceu o grêmio atual.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vozes">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="lab">Entrevistas · outubro e novembro de 2026</p>
+      <h2>Vozes da ECI</h2>
+    </div>
+    <div class="voices">
+      <figure class="voice wide" style="margin:0">
+        <q>Hoje o código ficou fácil de gerar e virou commodity. O diferencial é saber depurar, construir e arquitetar um sistema complexo de verdade, e isso a gente aprende muito bem na ECI.</q>
+        <figcaption class="who"><b>Pedro Siqueira</b><span>ingresso 2019 · formado 2025 · presidente do grêmio 2023–24</span></figcaption>
+      </figure>
+      <figure class="voice" style="margin:0">
+        <q>Faculdade serve para isso: criar comunidade. Até hoje a galera que estudou junto se indica e trabalha junto.</q>
+        <figcaption class="who"><b>Pedro Xavier</b><span>ingresso 2018 · formado 2023 · refundou o grêmio em 2019</span></figcaption>
+      </figure>
+      <figure class="voice" style="margin:0">
+        <q>É um curso modernoso num lugar jurássico. Ensina computação raiz, e cada um constrói a sua própria carreira.</q>
+        <figcaption class="who"><b>Leonardo Nunes</b><span>ingresso 2022 · formando · ajudou a escrever o estatuto de 2023</span></figcaption>
+      </figure>
+      <figure class="voice" style="margin:0">
+        <q>O professor tem que ser um sedutor. Tem que entender o anseio de quem quer aprender e seduzir essa pessoa a aprender.</q>
+        <figcaption class="who"><b>Pedro Cruz</b><span>ingresso 2010 · doutor pelo GTA/COPPE · hoje professor do curso</span></figcaption>
+      </figure>
+      <figure class="voice" style="margin:0">
+        <q>Jogo é um tripé: o pessoal da computação faz a máquina, o de Belas Artes faz o design, o de Letras faz o roteiro. Eu queria os três na mesma sala.</q>
+        <figcaption class="who"><b>Henrique Cukierman</b><span>professor de Computadores e Sociedade desde 2006 · coordenador 2012–2014</span></figcaption>
+      </figure>
+    </div>
+    <p class="src" style="margin-top:14px">Falas editadas para leitura a partir de transcrições automáticas, mantendo o sentido original.</p>
+  </div>
+</section>
+
+<section id="mitos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="lab">Corredor do Bloco H</p>
+      <h2>Mitos e verdades</h2>
+    </div>
+    <div class="myths">
+      <div class="myth"><span class="verdict v-parte">Em parte</span><h3>“É o curso mais fácil da Poli”</h3>
+        <p>Os egressos dividem opinião. A grade é mais flexível que a de outras engenharias e permite trabalhar durante o curso, mas a nota de corte para entrar é alta e o ciclo básico é o mesmo de todos.</p></div>
+      <div class="myth"><span class="verdict v-mito">Mito</span><h3>“Precisa terminar o curso para trabalhar”</h3>
+        <p>Muita gente estagia desde o 3º período. Isso é ótimo para a carreira e, segundo os professores, também um dos maiores desafios do curso: muitos alunos deixam a graduação em segundo plano.</p></div>
+      <div class="myth"><span class="verdict v-mito">Mito</span><h3>“Vou poder assinar obra como engenheiro”</h3>
+        <p>As atribuições profissionais do curso, previstas no projeto pedagógico com base na Resolução CONFEA 1.010, são da área de computação e informação.</p></div>
+      <div class="myth"><span class="verdict v-mito">Mito</span><h3>“Vou sair sênior”</h3>
+        <p>Ninguém sai sabendo tudo. O que os formados relatam é sair com uma enorme capacidade de aprender qualquer coisa.</p></div>
+      <div class="myth"><span class="verdict v-verdade">Verdade</span><h3>“Não tem matéria de segurança da informação”</h3>
+        <p>Alunos e egressos apontam a ausência de disciplina obrigatória ou eletiva sobre segurança como a maior lacuna da grade atual.</p></div>
+      <div class="myth"><span class="verdict v-aberto">Em investigação</span><h3>“Depois da P1 de Cálculo, a fila do bandejão cai pela metade”</h3>
+        <p>Ninguém mediu ainda. Há um formando querendo testar a hipótese.</p></div>
+      <div class="myth"><span class="verdict v-mito">Mito</span><h3>“ECI é Eletrônica com outro nome”</h3>
+        <p>Os cursos dividem várias disciplinas, mas a ECI troca boa parte da eletrônica por computação, dados e sistemas. Um terço da grade vem da COPPE.</p></div>
+      <div class="myth"><span class="verdict v-mito">Mito</span><h3>“Para sair da lista do Polimail, é só responder SAIR”</h3>
+        <p>É a lenda mais famosa da Poli. Uma discussão na lista de e-mails terminou com centenas de alunos respondendo “SAIR” para todo mundo. Ninguém saiu, e o envio para a lista inteira foi limitado desde então.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="calouro">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="lab">O que os veteranos queriam ter sabido</p>
+      <h2>Guia rápido do calouro</h2>
+    </div>
+    <ul class="guide">
+      <li><h3>Iniciação científica: vá atrás do professor</h3><p>Quase nada é divulgado. As melhores ICs começam quando você chega e diz “quero entender mais disso”. Em alguns meses a bolsa costuma aparecer.</p><p class="src">Pedro Xavier</p></li>
+      <li><h3>Sua turma é sua rede</h3><p>Primeiros estágios e empregos vêm de indicação de colegas e veteranos. Faça trabalho em grupo, mesmo quando ele é individual.</p><p class="src">Pedro Siqueira, Pedro Xavier</p></li>
+      <li><h3>A base vale mais na era da IA</h3><p>Grafos, estruturas de dados, como a máquina executa. É o que separa quem gera código de quem projeta sistemas.</p><p class="src">Pedro Siqueira, Pedro Cruz</p></li>
+      <li><h3>Saia do Bloco H</h3><p>Coma no bandejão central, faça um esporte na Educação Física, assista aula com outro curso. A computação serve a todas as outras áreas.</p><p class="src">Pedro Cruz</p></li>
+      <li><h3>Apareça na salinha e no grêmio</h3><p>É onde se descobre quem dá cada matéria, onde está o material das turmas anteriores e quem tem vaga de estágio.</p><p class="src">Leonardo Nunes, Pedro Siqueira</p></li>
+      <li><h3>Herde a protoboard</h3><p>Circuitos Lógicos é uma das poucas matérias que exigem material comprado. Peça emprestado a quem já cursou e, quando terminar, passe adiante.</p><p class="src">Wiki do Grêmio de ECI</p></li>
+      <li><h3>Use o que os veteranos já construíram</h3><p>O <a href="https://gremio-eci.github.io/grade/" target="_blank" rel="noopener">Fluxograma da Grade</a> acompanha seu progresso, a <a href="https://gremio-eci.github.io/wiki/" target="_blank" rel="noopener">Wiki de ECI</a> tem dicas de matérias e o Polimail traz muitas vagas de estágio. Muitas matérias só são oferecidas uma vez por ano, então planeje a grade.</p><p class="src">Wiki do Grêmio de ECI</p></li>
+      <li><h3>Reclame e negocie</h3><p>O curso tem colegiado e coordenação. Problema com disciplina se resolve organizado, com o professor e com a coordenação.</p><p class="src">Henrique Cukierman</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="pistas">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="lab">Próximos passos do MVP</p>
+      <h2>Pistas em aberto</h2>
+      <p class="prose">Este arquivo está incompleto de propósito. Estas são as perguntas que ainda não conseguimos responder e onde pretendemos procurar.</p>
+    </div>
+    <div class="open">
+      <div class="box"><h3>Perguntas</h3><ul>
+        <li>Por que o curso foi criado? O PPC fala em demanda do mercado. Um relato oral fala em abrir espaço na graduação para professores da pós-graduação, na época da GED. Falta documento.</li>
+        <li>Quantos alunos entraram na primeira turma, e quando?</li>
+        <li>Quem coordenou entre 2014 e hoje, e em que anos exatos?</li>
+        <li>Como era a primeira wiki do curso, que saiu do ar com o servidor? Alguém guardou uma cópia?</li>
+      </ul></div>
+      <div class="box"><h3>Documentos</h3><ul>
+        <li>Atas da Congregação da Escola Politécnica sobre a criação</li>
+        <li>Processo no Conselho de Ensino de Graduação (CEG)</li>
+        <li>Estatuto do grêmio de 2012, guardado por um dos signatários</li>
+        <li>Pasta da refundação de 2023 na Secretaria do PESC</li>
+        <li>Fotos dos lugares onde a salinha quase funcionou</li>
+        <li>Slides e vídeo da aula de git da Editatona 2020</li>
+      </ul></div>
+      <div class="box"><h3>Entrevistas</h3><ul>
+        <li>Edilberto Strauss, primeiro coordenador (2004–2009)</li>
+        <li>Prof. Rezende, coordenador da reforma de 2012</li>
+        <li>Coordenadores de 2014 em diante</li>
+        <li>Fundadores da INOA</li>
+        <li>Calouros de 2026: o que vocês não entendem sobre o curso?</li>
+      </ul></div>
+    </div>
+    <div class="contrib">
+      <div style="display:grid;gap:6px">
+        <h3>Tem uma história, foto ou documento?</h3>
+        <p style="color:var(--muted)">Este arquivo vai morar no site do grêmio da ECI. Cada turma pode acrescentar a sua parte, do mesmo jeito que se contribui com código.</p>
+      </div>
+      <pre>git commit -m "historia: turma 20XX"</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p class="lab">Sobre este projeto</p>
+      <p style="margin-top:8px">Projeto prático da disciplina Computadores e Sociedade (UFRJ, 2026/2), feito por alunos da ECI em parceria com o Grêmio de ECI. Entrevistas gravadas com autorização e transcritas automaticamente.</p>
+    </div>
+    <div>
+      <p class="lab">Fontes</p>
+      <ul>
+        <li><a href="https://www.poli.ufrj.br/wp-content/uploads/2021/06/PPC-ECI-1.pdf" target="_blank" rel="noopener">Projeto Pedagógico do Curso de ECI (Poli/UFRJ)</a></li>
+        <li><a href="https://cos.ufrj.br/~daniel/iECI-2020/slides/Palestra_Boas_Vindas_ECI.pdf" target="_blank" rel="noopener">Palestra de boas-vindas da ECI, PESC (2020)</a></li>
+        <li><a href="https://gremio-eci.github.io/wiki/" target="_blank" rel="noopener">Wiki do Grêmio de ECI</a> e <a href="https://github.com/gremio-eci/grade" target="_blank" rel="noopener">Fluxograma da Grade</a></li>
+        <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l9678.htm" target="_blank" rel="noopener">Lei nº 9.678/1998 (GED)</a></li>
+        <li>Entrevistas: Henrique Cukierman (09/10), Leonardo Nunes (27/10), Pedro Siqueira (nov.), Pedro Xavier (04/11), Pedro Cruz (06/11/2026)</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const svg=document.getElementById('scope');
+  if(!svg) return;
+  const NS='http://www.w3.org/2000/svg';
+  const X0=120,X1=980,Y0=2003,Y1=2026;
+  const x=y=>X0+(y-Y0)/(Y1-Y0)*(X1-X0);
+  const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e};
+  const css=v=>`var(${v})`;
+  // grade de anos
+  for(let y=Y0;y<=Y1;y++){
+    const major=(y-Y0)%3===0||y===Y1;
+    el('line',{x1:x(y),x2:x(y),y1:18,y2:206,stroke:css('--rule'),'stroke-width':major?1:.5,'stroke-dasharray':major?'':'2 4'});
+    if(major) el('text',{x:x(y),y:228,'text-anchor':'middle','font-size':12,style:'fill:var(--muted)'},y);
+  }
+  const rowLabel=(y,t)=>el('text',{x:12,y:y+5,'font-size':12,'font-weight':500},t);
+  // barramento
+  const bus=(yc,segs)=>{
+    const h=15;
+    segs.forEach(s=>{
+      const a=x(s.from),b=x(s.to),k=5;
+      const col=s.doubt?'--doubt':s.col;
+      const d=`M${a},${yc} L${a+k},${yc-h} L${b-k},${yc-h} L${b},${yc} L${b-k},${yc+h} L${a+k},${yc+h} Z`;
+      el('path',{d,fill:css(col),'fill-opacity':s.doubt?.12:.14,stroke:css(col),'stroke-width':1.6,'stroke-dasharray':s.doubt?'4 3':''});
+      const w=b-a;
+      el('text',{x:(a+b)/2,y:yc+4,'text-anchor':'middle','font-size':w<80?10:12,style:`fill:var(${col})`},s.label);
+    });
+  };
+  rowLabel(52,'CURRÍCULO');
+  bus(52,[{from:2003.5,to:2012.6,label:'PPC 2003',col:'--accent'},{from:2012.6,to:2026,label:'grade 2012',col:'--accent'}]);
+  rowLabel(112,'COORD.');
+  bus(112,[
+    {from:2004,to:2009,label:'Strauss',col:'--accent'},
+    {from:2009,to:2012,label:'Rezende',col:'--accent',doubt:true},
+    {from:2012,to:2014,label:'Cukierman',col:'--accent'},
+    {from:2014,to:2026,label:'2014–hoje: a mapear',col:'--accent',doubt:true}
+  ]);
+  // bit do grêmio
+  rowLabel(172,'GRÊMIO');
+  const hi=154,lo=188;
+  const on=[[2012,2014],[2019,2020.2],[2023.5,2026]];
+  let d=`M${x(Y0)},${lo}`;
+  on.forEach(([a,b])=>{d+=` L${x(a)},${lo} L${x(a)},${hi} L${x(b)},${hi} L${x(b)},${lo}`});
+  d+=` L${x(Y1)},${lo}`;
+  on.forEach(([a,b])=>el('rect',{x:x(a),y:hi,width:x(b)-x(a),height:lo-hi,fill:css('--alunos'),'fill-opacity':.13}));
+  const p=el('path',{d,fill:'none',stroke:css('--alunos'),'stroke-width':2.4,'stroke-linejoin':'miter'});
+  el('text',{x:x(2016.5),y:lo-8,'text-anchor':'middle','font-size':11,style:'fill:var(--muted)'},'0 · inativo');
+  el('text',{x:x(2021.8),y:lo-8,'text-anchor':'middle','font-size':11,style:'fill:var(--muted)'},'pandemia');
+  // marcadores
+  const mark=(yr,t)=>{el('line',{x1:x(yr),x2:x(yr),y1:14,y2:206,stroke:css('--signal'),'stroke-width':1.4});el('text',{x:x(yr)+5,y:14,'font-size':11,style:'fill:var(--signal)'},t)};
+  mark(2003.52,'CONSUNI');
+  mark(2023.5,'salinha');
+  // animação de traço
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && p.getTotalLength){
+    const L=p.getTotalLength();
+    p.style.strokeDasharray=L;p.style.strokeDashoffset=0;
+    p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:2200,easing:'ease-in-out'});
+  }
+})();
+</script>
+<script>
+(function(){
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+  /* estado do curso por ano */
+  const GREMIO=[[2012,2014],[2019,2020.2],[2023.5,2027]];
+  const gremioOn=y=>GREMIO.some(([a,b])=>y>=a&&y<b);
+  const curr=y=>y<2003.5?'—':y<2012.6?'PPC 2003':'grade 2012';
+  const coord=y=>y<2004?['—']:y<2009?['Edilberto Strauss']:y<2012?['Rezende','doubt']:y<2014?['Henrique Cukierman']:['a mapear','doubt'];
+
+  /* eventos da linha do tempo */
+  const items=$$('.log li');
+  items.forEach(li=>{li.dataset.year=li.querySelector('.yr').textContent.trim(); if(!li.dataset.k) li.dataset.k='inst'});
+  const flashTo=yr=>{
+    const hit=items.filter(li=>+li.dataset.year===yr);
+    const li=hit[0]||items.filter(li=>+li.dataset.year<=yr).pop();
+    if(!li) return;
+    setFilter('all');
+    li.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+    (hit.length?hit:[li]).forEach(x=>{x.classList.remove('flash');void x.offsetWidth;x.classList.add('flash')});
+  };
+
+  /* cursor do analisador lógico */
+  const svg=$('#scope'), ro=$('#readout');
+  if(svg&&ro){
+    const NS='http://www.w3.org/2000/svg',X0=120,X1=980,Y0=2003,Y1=2026;
+    const x=y=>X0+(y-Y0)/(Y1-Y0)*(X1-X0);
+    const cur=document.createElementNS(NS,'g');
+    cur.innerHTML='<line y1="20" y2="206" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/><rect y="196" width="44" height="18" rx="2" fill="var(--ink)"/><text y="209" text-anchor="middle" font-size="11" style="fill:var(--bg)"></text>';
+    svg.appendChild(cur);
+    svg.setAttribute('tabindex','0');
+    let year=2023;
+    const render=()=>{
+      const cx=x(year+.5);
+      cur.querySelector('line').setAttribute('x1',cx);cur.querySelector('line').setAttribute('x2',cx);
+      cur.querySelector('rect').setAttribute('x',cx-22);
+      const t=cur.querySelector('text');t.setAttribute('x',cx);t.textContent=year;
+      const c=coord(year+.5), g=gremioOn(year+.5);
+      const evs=items.filter(li=>+li.dataset.year===year).map(li=>li.querySelector('h3').textContent);
+      ro.innerHTML=`<span class="yr">${year}</span>
+        <span class="k">Currículo</span><span class="k">Coordenação</span><span class="k">Grêmio</span>
+        <span class="v">${curr(year+.5)}</span><span class="v ${c[1]||''}">${c[0]}${c[1]?' ?':''}</span><span class="v ${g?'on':''}">${g?'1 · ativo':'0 · inativo'}</span>
+        <span class="ev">${evs.length?evs.join(' · '):'Nenhum evento registrado neste ano.'}${evs.length?' <button class="linkbtn" type="button" data-go="'+year+'">ver na linha do tempo ↓</button>':''}</span>`;
+    };
+    const fromEvent=e=>{
+      const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+      const m=svg.getScreenCTM(); if(!m) return;
+      const sx=pt.matrixTransform(m.inverse()).x;
+      const y=Math.floor(Y0+(sx-X0)/(X1-X0)*(Y1-Y0));
+      const ny=Math.max(Y0,Math.min(Y1-1,y)); if(ny!==year){year=ny;render()}
+    };
+    svg.addEventListener('pointermove',fromEvent);
+    svg.addEventListener('pointerdown',fromEvent);
+    svg.addEventListener('click',()=>{ if(items.some(li=>+li.dataset.year===year)) flashTo(year) });
+    svg.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();year=Math.max(Y0,Math.min(Y1-1,year+(e.key==='ArrowRight'?1:-1)));render()}
+      if(e.key==='Enter'){flashTo(year)}
+    });
+    ro.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b) flashTo(+b.dataset.go)});
+    render();
+  }
+
+  /* filtros da linha do tempo */
+  const chips=$$('#chips .chip');
+  function setFilter(f){
+    chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.f===f)));
+    items.forEach(li=>{li.hidden=!(f==='all'||li.dataset.k===f)});
+  }
+  chips.forEach(c=>c.addEventListener('click',()=>setFilter(c.dataset.f)));
+
+  /* decodificador de disciplina */
+  /* Catálogo gerado do Boletim de Orientação Acadêmica (versão curricular 2012/1) e do Ementário do SIGA, nov/2026.
+     Formato: CÓDIGO:[nome, créditos, carga horária, período recomendado (0 = sem período), grupo, ementa oficial].
+     Grupo: o = obrigatória, e = optativa de escolha condicionada, h = escolha restrita (humanas), l = livre escolha.
+     Ementa vazia = ainda não coletada. */
+  const CAT={"COS110":["Algoritmos e Programação","5.0",90,1,"o","Curso prático laboratorial sobre os métodos e habilidades usados para escrever e manter softwares bem estruturados. Prática extensiva de diversas linguagens de programação, como F90, C, C++ e JAVA."],"COS111":["Introd Eng Comput e Informação","2.0",30,1,"o","Apresentação de conceitos de sistemas de informação; uso de hardware e software no processamento da informação; gerenciamento de dados e conhecimento; a internet e sistemas de informação; sistemas de informação na engenharia - apresentação do processamento de informações em aplicações avançadas da engenharia."],"EEL280":["Circuitos Logicos","5.0",90,1,"o","Sistemas de numeracao. Funcoes logicas. Algebra de boole. Circuitos conbinacionas. Topologia de circuitos combinacionais. A implementacao de circuitos combinacionais via dispositivos programaveis. Projetos de circuitos combinacionais. Circuitos sequenciais sincronos. Tecnicas de projeto de circuitos sequenciais sincronos. Maquinas de estado."],"FIS111":["Física Experimental I","1.0",30,1,"o",""],"FIT112":["Física I - a","4.0",60,1,"o","Introdução. Vetores. Velocidade e aceleração vetoriais. Os princípios da dinâmica. Aplicações das leis de Newton. Trabalho e energia mecânica. Conservação da energia. Momento linear e conservação do momento linear. Colisões. Rotação e momento angular. Dinâmica de corpos rígidos. Força que varia inversamente ao quadrado da distancia (gravitação)."],"MAC118":["Cálculo Difer e Integral I","6.0",90,1,"o","Técnicas de Integração. Integral Imprópria."],"EEL480":["Sistemas Digitais","5.0",90,2,"o","Linguagens de descricao de hardware. VHDL. Projetos de controladores com multiplas entradas. Projetos de controladores usando circuitos MSI e LSI. Projetos de controladores programaveis. Projeto de circuitos assincronos."],"EEL670":["Linguagens de Programacao","5.0",90,2,"o","Evolução das linguagens. Teoria das gramáticas e dos sistemas formais. Paradigmas das linguagens de programação. As metodologias de desenvolvimento de software e as linguagens. Interpretação e compilação. Escopo de variáveis. Tipos de dados. Estruturas de controle. Correção de programas. Programando grandes sistemas. Programação funcional. A orientação a objetos. Estudo de caso de linguagem: Pascal com objetos, C++, Fortran, Algol, Cobol, Prolog, Ada, Simula ou outras linguagens, em um mínimo de seis linguagens que exemplifiquem vários paradigmas."],"FIS121":["Física Experimental II","1.0",30,2,"o","Dinâmica das rotações: cinemática das rotações, determinação de momento de inércia, pêndulo composto. Movimento oscilatório: movimento harmônico simples, movimento harmônico amortecido, combinação de movimentos harmônicos. Hidrostática: determinação de viscosidade, determinação de densidade de líquidos e sólidos. Ondas mecânicas: velocidade do som (método de ressonância), cordas vibrantes. Calorimetria: capacidade calorífica, equivalente mecânico. BIBLIOGRAFIA BÁSICA 1) Apostila de Física Experimental II, Instituto de Física, UFRJ."],"FIT122":["Física II - a","4.0",60,2,"o","Oscilações: oscilações amortecidas e forçadas. Ondas. Som. Fluidos. Temperatura. Calor - primeira Lei da Termodinâmica. Propriedades dos gases. Segunda Lei da Termodinâmica. Teoria cinética dos gases. Transferência de calor e de massa."],"MAC128":["Cálculo Diferen e Integral II","4.0",60,2,"o","Equações Diferenciais Ordinárias de Primeira Ordem. Equações Diferenciais Ordinárias Lineares de Segunda Ordem com Coeficientes Constantes. Curvas e Vetores no Plano. Vetores no Espaço Tridimensional e Geometria Analítica Sólida. Funções de R2 em R. Funções de R3 em R. Máximos e Mínimos de Funções de R2 em R. Máximos e Mínimos de Funções de R3 em R."],"MAE125":["Álgebra Linear","4.0",60,2,"o",""],"COS231":["Estruturas de Dados","5.0",75,3,"o","Listas lineares e suas generalizações; listas ordenadas, listas encadeadas, pilhas e filas. Aplicações de listas. Árvores e suas generalizações, árvores binárias, árvores de busca, árvores balanceadas (AVL), árvores B e B+. aplicações de árvores."],"EEL580":["Arquitetura de Computadores","5.0",75,3,"o","Conceitos basicos. Abordagem estrutural no estudo dos computadores. Maquinas Cisc e Risc. Arquitetura de uma unidade central de processamento. Registradores, barramentos, pipelines, caches. Linguagem de maquina e linguagem assembly. Arquitetura de memorias. Dispositivos de entrada e saida. Barramentos internos e externos. Computacao paralela. Comunicacao e sincronizacao entre computadores. Computadores tolerantes a falhas."],"EEL881":["Teoria da Computacao","4.0",60,3,"o",""],"FIM230":["Física III - a","4.0",60,3,"o","Lei de Coulomb. Campos elétricos. Lei de Gauss. Potencial Elétrico, capacitores, correntes e circuitos. Campos magnéticos, leis de Ampere e Biot - Savart, Lei de Faraday, indutância, corrente de deslocamento. Circuitos de corrente alternada, equações de Maxwell."],"FIN231":["Física Experimental III","1.0",30,3,"o","Instrumentos de Medidas Elétricas. Resistores. Capacitores. Tensões e Correntes Alternadas. Campos Magnéticos Estáticos."],"MAC238":["Cálculo Diferen e Integral III","4.0",60,3,"o","Integrais Múltiplas. Integrais de Linha. Integrais de Superfície. Teorema de Gauss. Teorema de Stokes."],"COE241":["Estatística e Mod. Probabilist","4.0",60,4,"o",""],"COS242":["Teorias dos Grafos","4.0",60,4,"o","Conceitos básicos de teoria dos grafos, representação computacional de um grafo; formulação do problema de caminho mínimo como problema de programação linear, formulação do problema de caminho mínimo como problema de programação dinâmica; princípios básicos de programação dinâmica; algorítmos de Dantzig, Dijkstra, implementação de Dial e d-heap; algorítmos de atualização de distância: algorítmo genérico, genérico modificado, implementações especiais: O(nm) e Dequeue; algorítmo de Floyd; árvore geradora; árvore geradora mínima; algorítmo de Prim e Kruskal."],"COS471":["Computadores e Sociedade","4.0",60,4,"o",""],"FIM240":["Física IV - a","4.0",60,4,"o","Ondas eletromagnéticas. Energia e momento da luz. Noções da relatividade restrita. Ótica geométrica. Fenômenos de interferência. Difração. Polarização. Física moderna. Efeitos fotoelétricos e Compton. Átomo de hidrogênio. Difração de elétrons. Função de onda. Equação de Schroedinger. Principio de incerteza."],"FIN241":["Física Experimental IV","1.0",30,4,"o","Principio do magnetismo, leis de Ampere, Faraday e Lentz. Medidor de campo magnetico. Propriedades magneticas da materia, histerese, corrente alternada: circuitos de corrente alternada RLC, oscilacoes eletromagneticas. Conservacao de energia. Otica geometrica: reflexao, refracao, lentes e prismas. Otica fisica: interferencia, difracao e polarizacao."],"IQG111":["Química Ee","4.0",60,4,"o","Estrutura atômica. Tabela periódica. Estrutura molecular. Aspectos gerais do comportamento químico dos elementos. Química nuclear."],"MAC248":["Cálculo Diferen e Integral IV","4.0",60,4,"o",""],"COC473":["Algebra Linear Computacional","4.0",60,5,"o","Operações básicas de álgebra linear. Fatoração LU, decomposição em valores singulares. Bibliotecas de software: BLAS, LINPACK, PAPACK. Matrizes esparsas: métodos iterativos estacionários, métodos baseados em espaços de Krylov, FFT. Bibliotecas de Software: SPARSKIT, PETSC."],"COS351":["Lógica Matemática","4.0",60,5,"o","sentido lógico-matemático convencional dos conectivos. Argumentos. A lógica sentencial. Regras de formação de fórmulas. Sistemas dedutivos.Lógica sentencial. Decidibilidade da lógica sentencial. A lógica de predicados de primeira ordem. Valores-verdade. Funções de avaliação."],"EEL770":["Sistemas Operacionais","5.0",75,5,"o","Estrutura dos sistemas operacionais. Gerenciamento de processos. Sincronizacao e comunicacoes entre processos. Deadlock. Gerenciamento de memoria. Memoria virtual. Memoria secundaria. Sistemas de arquivos. Entrada e saida. Sistemas distribuidos. Exemplos de sistemas operacionais."],"EEL871":["Banco de Dados","4.0",75,5,"o","Modelos conceitual, lógico e físico. Modelagem conceitual. Modelos lógicos: relacional, hierárquico, redes e orientado a objetos. Modelo relacional: base conceitual, linguagens, normalização. Modelo hierárquico: base conceitual, linguagens. Modelo redes: base conceitual, linguagem. Modelo orientado a objetos. Segurança. Integridade. Recuperação. Concorrência. Banco de dados distribuído."],"EEL878":["Redes de Computadores I","4.0",75,5,"o","Introducao a redes de computadores. Sub-redes de comunicacao. Definicoes de protocolos e arquiteturas de redes. O modelo de referencia OSI da ISO. Camada fisica. Meios de transmissao. Transmissoes analogicas e digitais. Tipos de modulacao. Tipos de comutacao. Camada de acesso a canais de difusao. Protocolos de acesso ao meio fisico. Camada de enlace. Deteccao e correcao de erros. Protocolos de enlaces. Controle de fluxo."],"IQG112":["Quimica Experimental EE","2.0",60,5,"o",""],"COC361":["Inteligência Computacional","4.0",60,6,"o",""],"COE363":["Telecomunicações","4.0",60,6,"o",""],"COS360":["Otimização","4.0",60,6,"o",""],"EEL873":["Engenharia de Software","4.0",75,6,"o",""],"EEL879":["Redes de Computadores II","4.0",60,6,"o",""],"COC472":["Computação de Alto Desempenho","3.0",75,7,"o",""],"COP232":["Gestão de Conhecimento I","4.0",60,7,"o",""],"COS470":["Sistemas Distribuídos","4.0",60,7,"o",""],"EEL418":["Programação Avançada","4.0",75,7,"o",""],"EEL882":["Computacao Grafica","4.0",75,7,"o",""],"COP364":["Empreendedorismo I","4.0",60,8,"o",""],"COS480":["Construção de Bancos de Dados","4.0",60,8,"o",""],"COS482":["Qualidade de Software","4.0",60,8,"o",""],"EEWX00":["Projeto de Graduação","4.0",180,8,"o",""],"EEWU00":["Estágio Obrigatório","2.0",160,9,"o",""],"COC600":["Matemática Computacional","5.0",75,0,"e",""],"COC601":["Métod.Discretos em Engenharia","5.0",75,0,"e",""],"COC602":["Mineração de Dados","5.0",90,0,"e",""],"COC603":["Processamento de Imagens","4.0",75,0,"e",""],"COC604":["Programação Paralela","4.0",75,0,"e",""],"COC605":["Realidade Virtual","4.0",75,0,"e",""],"COC606":["Visualização Científica","4.0",75,0,"e",""],"COE002":["Tóp Esp Redes de Computadores","4.0",60,0,"e",""],"COE600":["Circuitos Integrados","5.0",75,0,"e",""],"COE601":["Comunicações Móveis","5.0",75,0,"e",""],"COE602":["Tecnologia de Comunicações","5.0",75,0,"e",""],"COE609":["Tóp Esp Controle e Automação","4.0",60,0,"e",""],"COP481":["Novos Modelos de Negócio","4.0",60,0,"e",""],"COP503":["Gestão da Inovação","4.0",75,0,"e",""],"COP504":["Gestão de Proj.e Empreendiment","4.0",75,0,"e",""],"COP506":["Inovação e Empreendedorismo","4.0",75,0,"e",""],"COP507":["Inteligência Competitiva","4.0",75,0,"e",""],"COP508":["Modelos Organizacionais","4.0",75,0,"e",""],"COP509":["Trabalho do Futuro","5.0",75,0,"e",""],"COP510":["Aval e Mon Ativos Intangíveis","4.0",75,0,"e",""],"COP511":["Comércio Eletrônico","4.0",75,0,"e",""],"COP512":["Comunicação e Tec Cognitivas","4.0",75,0,"e",""],"COP513":["Governo Eletrônico","4.0",75,0,"e",""],"COS009":["Visualização de Dados","4.0",60,0,"e",""],"COS010":["Redes Complexas","4.0",60,0,"e",""],"COS011":["Robótica Coletiva","4.0",75,0,"e",""],"COS012":["Qualidade da Informação","5.0",90,0,"e",""],"COS013":["Tóp Esp Eng de Comp e Informaç","4.0",60,0,"e",""],"COS350":["Interfaces Homem-maquina","4.0",60,0,"e",""],"COS600":["Animação e Jogos","4.0",75,0,"e",""],"COS601":["Bancos de Dados Avançados","4.0",75,0,"e",""],"COS602":["Controle de Processos","5.0",75,0,"e",""],"COS603":["Des.de Software Orient. a Obje","4.0",90,0,"e",""],"COS604":["Dis.e Parale.em B.de Dados","4.0",75,0,"e",""],"COS605":["Fer.amb. de Des. de Software","4.0",90,0,"e",""],"COS606":["Lab.de Engenharia de Software","4.0",90,0,"e",""],"COS607":["Linguagens Formais","5.0",75,0,"e",""],"COS608":["Otimização de Fluxos em Grafos","5.0",75,0,"e",""],"COS609":["Problemas de Sequenciamento","5.0",75,0,"e",""],"COS610":["Reutilização de Software","4.0",75,0,"e",""],"COS611":["Sistema de Informação","4.0",75,0,"e",""],"COS612":["Tóp.Especias em Eng.de Softwar","4.0",75,0,"e",""],"COS623":["Tóp Esp em Intelig Artificial","4.0",60,0,"e",""],"COS624":["Tóp Esp em Banco de Dados","4.0",60,0,"e",""],"COS625":["Tóp Esp em Model de Sistemas","4.0",60,0,"e",""],"COS742":["Teoria dos Grafos","3.0",45,0,"e",""],"COS750":["Geometria Computacional","3.0",45,0,"e",""],"COS756":["Introd Processamento Imagens","3.0",45,0,"e",""],"COS814":["História da Informática","3.0",45,0,"e",""],"COS857":["Visao Computacional","3.0",45,0,"e",""],"CPS844":["Inteligência Computacional I","3.0",45,0,"e",""],"EEG507":["Bim1: Mod Digital Edificação","4.0",60,0,"e",""],"EEG509":["Customização de Sist Gráficos","3.0",45,0,"e",""],"EEL813":["Circ Analóg Integr Proc Sinais","4.0",60,0,"e",""],"EEL816":["Processamento de Voz","4.0",60,0,"e",""],"EEL817":["Redes Neurais","4.0",60,0,"e",""],"EEL819":["Imagens Médicas","4.0",60,0,"e",""],"EEL820":["Top Esp em Circ e Instrument","4.0",60,0,"e",""],"EEL836":["Telefonia","4.0",60,0,"e",""],"EEL840":["Top Esp em Sist Comunicacoes","4.0",60,0,"e",""],"EEL841":["Novas Mídias","4.0",60,0,"e",""],"EEL857":["Otimizacao em Grafos","4.0",60,0,"e",""],"EEL858":["Otimizacao Linear e Nao-Linear","4.0",60,0,"e",""],"EEL872":["Comp. Paralela e Distribuida","4.0",60,0,"e",""],"EEL874":["Inteligencia Artifical","4.0",60,0,"e",""],"EEL875":["Internet e ArquiteturaTCP/IP","4.0",75,0,"e",""],"EEL876":["Microcomputadores","4.0",60,0,"e",""],"EEL877":["Mod e Aval Desempenho de Redes","4.0",60,0,"e",""],"EEL880":["Top Esp em Sistemas Digitais","4.0",60,0,"e",""],"EEL883":["Interface e Integr de Sistemas","4.0",60,0,"e",""],"EEL884":["Eng Software Orient a Objetos","4.0",60,0,"e",""],"EEL890":["Big-data","4.0",60,0,"e",""],"EEL911":["Teor Jogos Aplic à Tecn Inform","4.0",60,0,"e",""],"EEL970":["Software para Smartphone","4.0",60,0,"e",""],"EET310":["Princ de Ciencia dos Materiais","4.0",75,0,"e",""],"EEW005":["Trabalho Cooperativo Suportado","4.0",60,0,"e",""],"EEWX02":["Proj de Extensão em Engenharia","4.0",60,0,"e",""],"EEI202":["Humanidades e Ciencias Sociais","2.0",30,0,"h",""],"EEI206":["Historia da Tecnologia","2.0",30,0,"h",""],"EEI426":["Engenharia do Trabalho","4.0",60,0,"h",""],"EEI625":["Gestão de Projetos Solidários","3.0",45,0,"h",""],"EEL191":["Engenharia e Sociedade","4.0",60,0,"h",""],"EEL192":["Evolucao da Ciencia","4.0",60,0,"h",""],"EEL193":["O Trabalho do Futuro","4.0",60,0,"h",""],"EEL212":["Metodologia da Pesquisa","2.0",30,0,"h","Saber; Conhecimento; Teoria; Ciência; Pesquisa; Engenharia; Engenho; Empirismo; Realidade; Critérios de Verdade; Método; Metodologia; Etapas do Método Científico; o que um Projeto e um Relatório devem responder; Estrutura de um projeto: informações pré-textuais, tema, delimitação, justificativa, objetivos, metodologia, descrição, fundamentação teórica, materiais e métodos, resultados, interpretação, orçamento, cronograma físico e financeiro, conclusão, trabalhos futuros, referências bibliográficas, bibliografia, anexos, apêndices; Fichamento de Leitura e Bibliográfico; Direitos Autorais; plágio; Lei de Software; construção de Resumos; construção e realização de Apresentações."],"FCA218":["Antropologia Cultural","4.0",60,0,"h",""],"FCB618":["Sociedade e Direito","4.0",60,0,"h",""],"FCF108":["Ética I","4.0",60,0,"h",""],"FCF362":["Estética I","4.0",60,0,"h",""],"FCF654":["Hist da Filos no Brasil I","4.0",60,0,"h",""],"FCP104":["Introdução à Ciência Política","4.0",60,0,"h",""],"FCP120":["Ciências Soc Gestão Pública II","4.0",60,0,"h",""],"FCP241":["Estado no Brasil","4.0",60,0,"h",""],"FCP636":["Teoria Política Contemporânea","4.0",60,0,"h",""],"FCP645":["Instituicoes Polit Brasileiras","4.0",60,0,"h",""],"IHI056":["Historiografia Brasileira II","4.0",60,0,"h",""],"IHI098":["Movimento Operário no Brasil","4.0",60,0,"h",""],"IHI101":["História Social da Arte I","4.0",60,0,"h",""],"IHI106":["Top Esp em Hist do Brasil III","4.0",60,0,"h",""],"IHI143":["Top Esp em Historia Moderna II","4.0",60,0,"h",""],"IUF100":["Instituições Jurídicas","4.0",60,0,"h",""],"IUS244":["Direitos Humanos","2.0",30,0,"h",""],"LEB599":["Est da Líng Bras de Sinais I","4.0",60,0,"h",""],"NEI230":["Inst Econômicas Internacionais","2.0",30,0,"h",""],"NEI240":["Inst Jurídicas Internacionais","2.0",30,0,"h",""],"PRU110":["Ciências Soc Gestão Pública I","4.0",60,0,"h",""],"PRU111":["Teorias do Planejamento","4.0",60,0,"h",""],"PRU231":["Formação Econ Soc Brasileira","4.0",60,0,"h",""],"PRU240":["Política e Planej Ambiental","4.0",60,0,"h",""],"PRU242":["Políticas Sociais","4.0",60,0,"h",""],"PRU352":["Ética do Setor Público","4.0",60,0,"h",""],"EEL891":["Intro ao Aprendiz de Máquina","4.0",60,0,"l","Aprendizado supervisionado: algoritmos para classificação e regressão. Generalização, medidas de erro, treinamento e teste, viés e variância, overfitting, técnicas de regularização e algoritmos de validação. Aprendizado não-supervisionado: algoritmos para agrupamento, detecção de anomalia, separação de sinais e estimação de densidade. aprendizado por reforço: modelagem como processo de decisão de Markov e algoritmos de otimização de estratégia de decisão. redes neutrais profundas e deep learning."]};
+  const UNIT={
+    COS:['PESC, COPPE','Programa de Engenharia de Sistemas e Computação'],
+    COE:['PEE, COPPE','Programa de Engenharia Elétrica'],
+    CPS:['PEE, COPPE','Programa de Engenharia Elétrica'],
+    COC:['PEC, COPPE','Programa de Engenharia Civil, área computacional'],
+    COP:['PEP, COPPE','Programa de Engenharia de Produção'],
+    EEL:['DEL, Escola Politécnica','Departamento de Eletrônica, ao qual a ECI é vinculada'],
+    EEW:['Escola Politécnica','Requisitos curriculares da Poli'],
+    EEG:['Escola Politécnica','Departamento de Expressão Gráfica'],
+    EEI:['Escola Politécnica','Departamento de Engenharia Industrial'],
+    EET:['Escola Politécnica','Departamento de Engenharia Metalúrgica e de Materiais'],
+    MAC:['Instituto de Matemática','Ciclo básico'],MAE:['Instituto de Matemática','Ciclo básico'],
+    FIT:['Instituto de Física','Ciclo básico, teórica'],FIM:['Instituto de Física','Ciclo básico, teórica'],
+    FIS:['Instituto de Física','Ciclo básico, experimental'],FIN:['Instituto de Física','Ciclo básico, experimental'],
+    IQG:['Instituto de Química','Ciclo básico']
+  };
+  const GRP={o:'Obrigatória',e:'Optativa',h:'Escolha restrita · humanas',l:'Livre escolha'};
+  const din=$('#dec-in'), dout=$('#dec-out'), tabs=$('#per-tabs'), list=$('#per-list');
+  if(din&&dout){
+    const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+    const esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+    const unit=c=>UNIT[c.slice(0,3)]||['Outra unidade da UFRJ',''];
+    const card=c=>{
+      const [n,cr,h,p,g,e]=CAT[c], u=unit(c);
+      return `<b>${c} · ${esc(n)}</b>
+        <span class="tagline"><span class="badge ${g==='o'?'ok':'chk'}">${GRP[g]}${p?` · ${p}º período`:''}</span>${cr!=='NCC'?`${parseFloat(cr)} créditos · `:''}${h} h · ${u[0]}</span>
+        ${e?`<span class="ementa"><em>Ementa oficial</em> ${esc(e)}</span>`:`<span class="ementa"><em>Ementa</em> ainda não coletada. Já cursou? Mande a ementa do SIGA para o grêmio.</span>`}`;
+    };
+    const pick=c=>{din.value=c;decode();markChip(c)};
+    const decode=()=>{
+      const raw=din.value.trim(), v=raw.toUpperCase().replace(/[^A-Z0-9]/g,'');
+      if(!raw){dout.innerHTML='<span>Digite um código (EEL580) ou parte do nome (grafos).</span>';return}
+      if(CAT[v]){dout.innerHTML=card(v);markChip(v);return}
+      const q=norm(raw);
+      const hits=Object.keys(CAT).filter(c=>norm(CAT[c][0]).includes(q)||(v.length>=3&&c.startsWith(v)));
+      if(hits.length===1){dout.innerHTML=card(hits[0]);return}
+      if(hits.length>1){dout.innerHTML=`<span>${hits.length} disciplinas encontradas:</span><span class="ex">`+hits.slice(0,24).map(c=>`<button type="button" data-c="${c}">${c} · ${esc(CAT[c][0])}</button>`).join('')+(hits.length>24?'<span>…refine a busca</span>':'')+'</span>';return}
+      const u=UNIT[v.slice(0,3)];
+      if(u&&v.length>3) dout.innerHTML=`<b>${u[0]}</b><span>${u[1]}</span><span class="ementa">${esc(v)} não faz parte do currículo da ECI.</span>`;
+      else if(v.length<3&&/^[A-Z]+$/.test(v)) dout.innerHTML='<span>Continue digitando…</span>';
+      else dout.innerHTML=`<b>Nada encontrado para “${esc(raw)}”</b><span>Tente outro nome ou código.</span>`;
+    };
+    /* grade por período */
+    let per=3;
+    const markChip=c=>$$('#per-list button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===c)));
+    const drawList=()=>{
+      $$('#per-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===per)));
+      const cs=Object.keys(CAT).filter(c=>CAT[c][4]==='o'&&CAT[c][3]===per);
+      list.innerHTML=cs.map(c=>`<button type="button" data-c="${c}" aria-pressed="false"><span>${c}</span>${esc(CAT[c][0])}</button>`).join('');
+      markChip(din.value.trim().toUpperCase());
+    };
+    if(tabs&&list){
+      tabs.innerHTML='<span class="lab">Grade por período</span>'+[1,2,3,4,5,6,7,8,9].map(p=>`<button type="button" data-p="${p}" aria-pressed="false">${p}º</button>`).join('');
+      tabs.addEventListener('click',e=>{const b=e.target.closest('button[data-p]'); if(b){per=+b.dataset.p;drawList()}});
+      drawList();
+    }
+    din.addEventListener('input',decode);
+    $('.decoder').addEventListener('click',e=>{const b=e.target.closest('button[data-c]'); if(b) pick(b.dataset.c)});
+    decode();
+  }
+
+  /* vaga-lume */
+  const ff=$('#ff'), rng=$('#ff-range'), eras=$$('.eras .era');
+  const ERAS=[[2012,2014],[2014,2019],[2019,2020],[2020,2023],[2023,2027]];
+  if(ff&&rng){
+    const upd=()=>{
+      const y=+rng.value, on=gremioOn(y+.5);
+      ff.classList.toggle('dark',!on);
+      $('#ff-yr').textContent=y;
+      const i=ERAS.findIndex(([a,b])=>y>=a&&y<b);
+      $('#ff-st').textContent=y<2012?'grêmio ainda não existia':on?'grêmio aceso':'grêmio apagado';
+      eras.forEach((e,j)=>e.classList.toggle('active',j===i));
+    };
+    rng.addEventListener('input',upd);
+    eras.forEach((e,j)=>{e.tabIndex=0;const go=()=>{rng.value=ERAS[j][0]===2023?2024:ERAS[j][0];upd()};e.addEventListener('click',go);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}})});
+    upd();
+  }
+
+  /* quiz de mitos */
+  const myths=$$('.myth');
+  if(myths.length){
+    const head=$('#mitos .sec-head');
+    const bar=document.createElement('div');bar.className='quizbar';
+    bar.innerHTML='<p class="prose" style="color:var(--muted)">Antes de ver a resposta, chute: mito, verdade ou depende?</p><span class="score" id="score"><b>0</b> de '+myths.length+' certos</span><button class="linkbtn" type="button" id="reveal-all">mostrar todas as respostas</button><button class="linkbtn" type="button" id="reset-quiz" hidden>jogar de novo</button>';
+    head.appendChild(bar);
+    let right=0,done=0;
+    const keyOf=m=>{const v=m.querySelector('.verdict').className; return v.includes('v-mito')?'mito':v.includes('v-verdade')?'verdade':'depende'};
+    const finish=()=>{ if(done===myths.length){ $('#reveal-all').hidden=true; $('#reset-quiz').hidden=false } };
+    myths.forEach(m=>{
+      const verdict=m.querySelector('.verdict'), exp=m.querySelector('p');
+      const ans=keyOf(m);
+      const btns=document.createElement('div');btns.className='qbtns';
+      btns.innerHTML='<button class="qbtn" type="button" data-a="mito">Mito</button><button class="qbtn" type="button" data-a="verdade">Verdade</button><button class="qbtn" type="button" data-a="depende">Depende</button>';
+      const res=document.createElement('span');res.className='result';res.hidden=true;
+      m.insertBefore(btns,exp); m.insertBefore(res,exp);
+      verdict.hidden=true; exp.hidden=true;
+      m._reveal=(guess)=>{
+        if(m.classList.contains('answered')) return;
+        m.classList.add('answered');done++;
+        $$('.qbtn',btns).forEach(b=>{b.disabled=true; if(b.dataset.a===ans) b.classList.add('right'); else if(b.dataset.a===guess) b.classList.add('wrong')});
+        if(guess){ const ok=guess===ans; if(ok) right++; res.hidden=false; res.textContent=ok?'✓ acertou':'✗ não foi dessa vez'; res.style.color=ok?'var(--alunos)':'#C2412D'; $('#score b').textContent=right }
+        verdict.hidden=false; exp.hidden=false; finish();
+      };
+      btns.addEventListener('click',e=>{const b=e.target.closest('.qbtn'); if(b) m._reveal(b.dataset.a)});
+      m._reset=()=>{m.classList.remove('answered');$$('.qbtn',btns).forEach(b=>{b.disabled=false;b.className='qbtn'});res.hidden=true;verdict.hidden=true;exp.hidden=true};
+    });
+    $('#reveal-all').addEventListener('click',()=>myths.forEach(m=>m._reveal(null)));
+    $('#reset-quiz').addEventListener('click',()=>{right=0;done=0;$('#score b').textContent=0;myths.forEach(m=>m._reset());$('#reveal-all').hidden=false;$('#reset-quiz').hidden=true});
+  }
+
+  /* checklist do calouro */
+  const gl=$$('.guide li');
+  if(gl.length){
+    const head=$('#calouro .sec-head');
+    const cnt=document.createElement('p');cnt.className='guide-count';head.appendChild(cnt);
+    let saved={};try{saved=JSON.parse(store.get('eci-guia')||'{}')||{}}catch(e){}
+    const upd=()=>{const n=gl.filter(li=>li.classList.contains('done')).length;cnt.innerHTML=`<b>${n}</b> de ${gl.length} feitos · marque o que você já fez`};
+    gl.forEach((li,i)=>{
+      const c=document.createElement('input');c.type='checkbox';c.className='chk';c.id='guia-'+i;
+      c.setAttribute('aria-label','Já fiz: '+li.querySelector('h3').textContent);
+      c.checked=!!saved[i];li.classList.toggle('done',c.checked);li.prepend(c);
+      c.addEventListener('change',()=>{saved[i]=c.checked;li.classList.toggle('done',c.checked);store.set('eci-guia',JSON.stringify(saved));upd()});
+    });
+    upd();
+  }
+
+  /* navegação: progresso, seção ativa, setas */
+  const secs=['inicio','curso','linha','gremio','vozes','mitos','calouro','pistas'].map(id=>document.getElementById(id)).filter(Boolean);
+  const links=$$('nav.top a.l');
+  const prog=$('#progress');
+  const onScroll=()=>{
+    const h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    if(prog) prog.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+    const mid=window.innerHeight*.35;
+    let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<=mid) cur=s});
+    links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id));
+    return cur;
+  };
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey) return;
+    const t=e.target; if(t.closest&&(t.closest('input,textarea,select,svg,[contenteditable]'))) return;
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
+    e.preventDefault();
+    const i=secs.indexOf(onScroll());
+    const n=secs[Math.max(0,Math.min(secs.length-1,i+(e.key==='ArrowRight'?1:-1)))];
+    n.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  });
+})();
+</script>
+
+</body>
+</html>
