@@ -580,7 +580,7 @@ window.ACERVO.pecas = [
 {
   "id": "s1",
   "k": "frame",
-  "x": 21,
+  "x": 18,
   "y": 1,
   "icon": "key",
   "room": "salinha",
@@ -595,7 +595,7 @@ window.ACERVO.pecas = [
 {
   "id": "s2",
   "k": "ped",
-  "x": 27,
+  "x": 29,
   "y": 4,
   "icon": "mug",
   "room": "salinha",
@@ -609,8 +609,8 @@ window.ACERVO.pecas = [
 {
   "id": "s3",
   "k": "ped",
-  "x": 20,
-  "y": 4,
+  "x": 17,
+  "y": 5,
   "icon": "list",
   "room": "salinha",
   "title": "O que os veteranos queriam ter sabido",
@@ -623,7 +623,7 @@ window.ACERVO.pecas = [
 {
   "id": "s4",
   "k": "frame",
-  "x": 25,
+  "x": 30,
   "y": 1,
   "icon": "shield",
   "room": "salinha",
