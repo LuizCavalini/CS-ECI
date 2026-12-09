@@ -160,7 +160,7 @@ window.ACERVO.pecas = [
   "year": "2012",
   "title": "A grade que vale até hoje",
   "body": [
-    "Depois de anos de trabalho, a reforma curricular é aprovada. Mexer em disciplina obrigatória na UFRJ é lento, e cada mudança passa por várias instâncias.",
+    "Depois de anos de trabalho, a reforma curricular é aprovada. O processo foi aberto em 2009 e aprovado em 14 de dezembro de 2011. Mexer em disciplina obrigatória na UFRJ é lento, e cada mudança passa por várias instâncias.",
     "O currículo original valeu para quem entrou de 2004/1 a 2011/2. Desde 2012/1 vale a versão atual: 46 disciplinas obrigatórias em 10 períodos."
   ],
   "src": "Entrevista com Henrique Cukierman · Boletim de Orientação Acadêmica e Ementário (SIGA) · SIGA"

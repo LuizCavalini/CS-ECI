@@ -423,7 +423,7 @@ footer ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:4px}
         <p class="src"><span class="tag">currículo</span>Lattes do professor · <span class="tag">entrevista</span>Henrique Cukierman · <span class="tag conf">fontes divergem</span></p></div></li>
       <li><span class="yr">2012</span><span class="dot"></span><div class="body">
         <h3>Nova grade aprovada</h3>
-        <p>A reforma é aprovada e passa a valer para quem entra a partir de 2012/1. O currículo original valeu de 2004/1 a 2011/2. É, com ajustes em eletivas, a grade que os alunos cursam até hoje.</p>
+        <p>A reforma, aberta em 2009 (processo 060121/2009-03), é aprovada em 14 de dezembro de 2011 e passa a valer para quem entra a partir de 2012/1. O currículo original valeu de 2004/1 a 2011/2. É, com ajustes em eletivas, a grade que os alunos cursam até hoje.</p>
         <p class="src"><span class="tag">entrevista</span>Henrique Cukierman</p></div></li>
       <li data-k="alunos"><span class="yr">2012</span><span class="dot"></span><div class="body">
         <h3>Grêmio fundado, caravana ao CSBC</h3>
@@ -790,7 +790,7 @@ footer ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:4px}
   /* Catálogo gerado do Boletim de Orientação Acadêmica (versão curricular 2012/1) e do Ementário do SIGA, nov/2026.
      Formato: CÓDIGO:[nome, créditos, carga horária, período recomendado (0 = sem período), grupo, ementa oficial].
      Grupo: o = obrigatória, e = optativa de escolha condicionada, h = escolha restrita (humanas), l = livre escolha.
-     Ementa vazia = ainda não coletada. */
+     Ementa vazia = não cadastrada no SIGA. */
   const CAT=(window.ACERVO&&window.ACERVO.disciplinas)||{}; // conteúdo em acervo/disciplinas.js
   const UNIT={
     COS:['PESC, COPPE','Programa de Engenharia de Sistemas e Computação'],
@@ -818,7 +818,7 @@ footer ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:4px}
       const [n,cr,h,p,g,e]=CAT[c], u=unit(c);
       return `<b>${c} · ${esc(n)}</b>
         <span class="tagline"><span class="badge ${g==='o'?'ok':'chk'}">${GRP[g]}${p?` · ${p}º período`:''}</span>${cr!=='NCC'?`${parseFloat(cr)} créditos · `:''}${h} h · ${u[0]}</span>
-        ${e?`<span class="ementa"><em>Ementa oficial</em> ${esc(e)}</span>`:`<span class="ementa"><em>Ementa</em> ainda não coletada. Já cursou? Mande a ementa do SIGA para o grêmio.</span>`}`;
+        ${e?`<span class="ementa"><em>Ementa oficial</em> ${esc(e)}</span>`:`<span class="ementa"><em>Ementa</em> não cadastrada no SIGA. Já cursou? Conte para o grêmio o que se estuda nela.</span>`}`;
     };
     const pick=c=>{din.value=c;decode();markChip(c)};
     const decode=()=>{
