@@ -7,19 +7,26 @@ Museu virtual em 3D sobre a história da **Engenharia de Computação e Informa�
 
 ## Como funciona
 
-Site estático, sem servidor: HTML, CSS e JavaScript puro, com [Three.js](https://threejs.org) r128 (cópia local em `vendor/`, licença MIT) para o 3D. Ande com as setas/WASD (ou os botões na tela do celular), aproxime-se das vitrines, quadros e pessoas e aperte **E** para ler cada peça.
+Site estático, sem servidor: HTML, CSS e JavaScript puro, com [Three.js](https://threejs.org) r128 (cópia local em `vendor/`, licença MIT) para o 3D. Ande com as setas/WASD (ou os botões na tela do celular), aproxime-se das vitrines, quadros e pessoas e aperte **E** para ler cada peça. Em celulares simples o jogo liga sozinho os **gráficos leves**, que tiram as sombras e os brilhos. O botão GRÁFICOS no topo alterna entre os modos.
 
 ```
-index.html          museu 3D (página principal)
-leitura/index.html  modo leitura
-vendor/             three.min.js (r128)
+index.html              museu 3D (página principal)
+leitura/index.html      modo leitura
+acervo/pecas.js         conteúdo das peças do museu (texto, fonte, posição)
+acervo/disciplinas.js   catálogo de disciplinas e ementas do modo leitura
+vendor/                 three.min.js (r128)
+wiki/                   rascunhos de páginas para a Wiki de ECI
 ```
+
+**Para corrigir ou acrescentar conteúdo, edite só os arquivos em `acervo/`.** O cabeçalho de cada arquivo explica os campos. Não é preciso mexer no código do jogo.
+
+O Three.js fica fixo na r128 de propósito. Versões a partir da r152 mudaram o tratamento de cor e, na r155, as unidades de luz. Atualizar exigiria reajustar toda a iluminação e os materiais, sem ganho para o museu.
 
 Para rodar localmente, basta abrir `index.html` no navegador.
 
 ## Fontes
 
-Projeto Pedagógico do Curso (PPC), Boletim de Orientação Acadêmica e Ementário (SIGA), [Wiki de ECI](https://gremio-eci.github.io/wiki/), [Fluxograma da Grade](https://github.com/gremio-eci/grade) e entrevistas com professores e egressos do curso, gravadas com autorização. Informações ainda não confirmadas estão marcadas como *a confirmar* dentro do museu.
+Projeto Pedagógico do Curso (PPC), currículo de 2004 no SIGA, jornal Conexão UFRJ (fev. 2004), páginas da Poli e do PESC, Boletim de Orientação Acadêmica e Ementário (SIGA), [Wiki de ECI](https://gremio-eci.github.io/wiki/), [Fluxograma da Grade](https://github.com/gremio-eci/grade) e entrevistas com professores e egressos do curso, gravadas com autorização. Informações ainda não confirmadas estão marcadas como *a confirmar* ou *fontes divergem* dentro do museu.
 
 ## Contribua
 

@@ -118,6 +118,7 @@ a.hbtn{color:var(--ink);text-decoration:none}
   <div class="progress"><div class="bar" aria-hidden="true"><i id="barFill"></i></div><span id="barTxt"></span></div>
   <div class="right">
     <button class="hbtn" type="button" id="mapBtn">MAPA <span class="kbd">M</span></button>
+    <button class="hbtn" type="button" id="qBtn" title="Desliga sombras e brilhos para rodar melhor em aparelhos simples">GRÁFICOS</button>
     <a class="hbtn" href="leitura/index.html">MODO LEITURA</a>
   </div>
 </div>
@@ -175,6 +176,7 @@ a.hbtn{color:var(--ink);text-decoration:none}
 </div>
 
 <script src="vendor/three.min.js"></script>
+<script src="acervo/pecas.js"></script>
 <script>
 (function(){
 'use strict';
@@ -207,92 +209,7 @@ function carve(x0,y0,x1,y1){
 carve(14,25,17,26); carve(30,25,33,26); carve(23,16,24,21); carve(12,12,15,13); carve(32,12,35,13); carve(23,7,24,8);
 
 /* ---------- acervo ---------- */
-const S={ppc:'Projeto Pedagógico do Curso (PPC)',wiki:'Wiki do Grêmio de ECI',hc:'Entrevista com Henrique Cukierman',pc:'Entrevista com Pedro Cruz',px:'Entrevista com Pedro Xavier',ps:'Entrevista com Pedro Siqueira',ln:'Entrevista com Leonardo Nunes',boa:'Boletim de Orientação Acadêmica e Ementário (SIGA)'};
-const OBJ=[
- // HALL
- {id:'h1',k:'ped',x:21,y:26,icon:'sign',room:'hall',title:'Bem-vindo ao Museu da ECI',
-  body:['Este museu foi montado por alunos da disciplina Computadores e Sociedade, em 2026, com o Grêmio de ECI.','O projeto pedagógico original do curso só existia em papel. O resto da história estava na memória de professores e ex-alunos. Cada peça diz de onde veio a informação.','Siga para a esquerda para a Fundação, para a direita para as Três Casas, e para o norte para o Grêmio. Leia todas as peças para ganhar o certificado de visita.'],src:'Projeto de extensão · Computadores e Sociedade, 2026/2'},
- {id:'h2',k:'ped',x:27,y:24,icon:'cone',room:'hall',title:'Ala em obras',tag:'a confirmar',
-  body:['Algumas salas ainda não podem ser montadas porque faltam peças. Perguntas que continuamos investigando:','Por que o curso foi criado? O projeto fala em demanda do mercado. Um relato oral liga a criação à Gratificação de Estímulo à Docência, de 1998. Falta documento.','Quando entrou a primeira turma, e com quantos alunos? Quem coordenou o curso de 2014 até hoje? Como era a primeira wiki do curso, que sumiu com o servidor?','Próximas entrevistas: Edilberto Strauss, primeiro coordenador, e o Prof. Rezende, que conduziu a reforma de 2012.'],src:'Seção “Pistas em aberto” do projeto'},
- {id:'h3',k:'ped',x:26,y:28,icon:'book',room:'hall',title:'Livro de visitas',
-  body:['Tem uma história, uma foto ou um documento da ECI? Este museu mora num repositório do Grêmio no GitHub.','Cada turma pode acrescentar a sua sala, do mesmo jeito que se contribui com código: git commit -m "historia: turma 20XX".'],src:'github.com/gremio-eci'},
- // FUNDAÇÃO
- {id:'f1',k:'frame',x:3,y:20,icon:'doc',room:'fund',year:'1998',title:'A lei da GED',tag:'hipótese',
-  body:['A Lei 9.678 cria a Gratificação de Estímulo à Docência, que passa a compor o salário de professores federais conforme a atividade de ensino.','Uma versão que circula entre professores liga a GED ao surgimento de novas graduações perto da COPPE. Por enquanto, é relato oral, sem documento.'],src:'Lei nº 9.678/1998 · '+S.hc},
- {id:'f2',k:'frame',x:6,y:20,icon:'seal',room:'fund',year:'10 de julho de 2003',title:'O Conselho Universitário aprova a ECI',
-  body:['O CONSUNI aprova o curso, concebido pela Escola Politécnica com unidades da Poli e da COPPE no Centro de Tecnologia.','O projeto fala em formar profissionais para a “Tecnologia da Informação Digital”, juntando computação, hardware e software, com gestão da informação. Daí o “e Informação” no nome.'],src:S.ppc},
- {id:'f3',k:'ped',x:5,y:27,icon:'doc',room:'fund',title:'O projeto que só existia em papel',
-  body:['O Projeto Pedagógico original da ECI ficou arquivado em papel. Na pandemia, com a universidade fechada, foi digitalizado às pressas a partir da cópia impressa.','É a prova de como a memória de um curso pode se perder, e o motivo deste museu existir.'],src:'Nota no próprio PPC'},
- {id:'f4',k:'frame',x:9,y:20,icon:'person',room:'fund',year:'2004 a 2009',title:'O primeiro coordenador',
-  body:['Edilberto Strauss, engenheiro mecânico de formação e doutor em Computação pelo Imperial College de Londres, coordena o curso durante a implantação.','As primeiras turmas começam a frequentar as aulas por volta de 2005. A data exata ainda está sendo confirmada.'],src:'Perfil do professor · '+S.hc},
- {id:'f5',k:'ped',x:10,y:27,icon:'wave',room:'fund',title:'Quem coordenou a ECI',
-  body:['2004 a 2009: Edilberto Strauss.','Por volta de 2009 a 2012: Prof. Rezende, vindo do Programa de Engenharia Elétrica da COPPE, que conduz a reforma da grade.','2012 a 2014: Henrique Cukierman, professor de Computadores e Sociedade.','De 2014 até hoje: ainda estamos mapeando.'],src:S.hc+' · datas a confirmar',tag:'em parte a confirmar'},
- {id:'f6',k:'frame',x:12,y:20,icon:'graph',room:'fund',year:'2012',title:'A grade que vale até hoje',
-  body:['Depois de anos de trabalho, a reforma curricular é aprovada. Mexer em disciplina obrigatória na UFRJ é lento, e cada mudança passa por várias instâncias.','Com ajustes nas eletivas, é a grade 2012/1 que os alunos cursam até hoje: 46 obrigatórias em 10 períodos.'],src:S.hc+' · '+S.boa},
- {id:'f7',k:'ped',x:3,y:23,icon:'bulb',room:'fund',year:'2008 a 2010',title:'A onda das startups',
-  body:['Muitos alunos fundam empresas ainda durante o curso. A INOA nasce de uma iniciação científica com um professor da Engenharia de Produção e vira guarda-chuva para projetos de outros alunos.','Um coordenador da época trazia ex-alunos empreendedores para falar com auditórios de mais de cem estudantes.'],src:S.hc+' · '+S.pc},
- // TRÊS CASAS
- {id:'t1',k:'frame',x:36,y:20,icon:'math',room:'casas',title:'Primeira casa: os institutos',
-  body:['MAC e MAE são do Instituto de Matemática. FIT, FIS, FIM e FIN, do Instituto de Física. IQG, do Instituto de Química.','É o ciclo básico, o mesmo de todas as engenharias. Cálculo I, Física I e companhia. Antes de ser computação, a ECI é engenharia.'],src:S.boa},
- {id:'t2',k:'frame',x:40,y:20,icon:'chip',room:'casas',title:'Segunda casa: o DEL',
-  body:['Disciplinas EEL são do Departamento de Eletrônica da Escola Politécnica, ao qual a ECI é vinculada. A ECI não tem departamento próprio.','Circuitos Lógicos, Sistemas Digitais, Arquitetura de Computadores: a série que vai da porta lógica ao processador.'],src:S.boa+' · '+S.wiki},
- {id:'t3',k:'frame',x:44,y:20,icon:'screen',room:'casas',title:'Terceira casa: a COPPE',
-  body:['COS é do PESC, o Programa de Engenharia de Sistemas e Computação. COE, da Engenharia Elétrica. COC, da Engenharia Civil. COP, da Engenharia de Produção.','Algoritmos, grafos, estruturas de dados, otimização, gestão. Só o PESC oferece cerca de um quarto das disciplinas do curso.'],src:S.boa+' · '+S.hc},
- {id:'t4',k:'ped',x:37,y:28,icon:'db',room:'casas',title:'Criar, não usar',
-  body:['“Vocês têm que saber criar um banco de dados, não usar um.”','A frase de um professor, guardada pela wiki dos alunos, resume a diferença entre a ECI e um curso focado em ferramentas.'],src:S.wiki,quote:true},
- {id:'t5',k:'ped',x:42,y:28,icon:'split',room:'casas',title:'ECI ou Eletrônica?',
-  body:['Os dois cursos dividem muitas aulas, mas a ECI troca boa parte da eletrônica por computação, dados e sistemas.','Como a ECI tem poucas vagas, há quem entre por Engenharia Eletrônica e de Computação e depois se transfira.'],src:S.wiki},
- {id:'t6',k:'ped',x:43,y:23,icon:'book',room:'casas',title:'COS814 · História da Informática',
-  body:['Entre as optativas da ECI existe uma disciplina chamada História da Informática, oferecida pelo PESC.','Este museu é uma pequena contribuição ao mesmo assunto.'],src:S.boa},
- // GRÊMIO
- {id:'g1',k:'lamp',x:17,y:11,on:true,icon:'lamp',room:'gremio',year:'2012 · aceso',title:'O grêmio nasce',
-  body:['Curso novo, entrada uma vez por ano, poucas eletivas e nenhuma rede no Bloco H. A turma mal se conhecia.','Alunos escrevem o primeiro estatuto. Com verba da coordenação, 30 a 40 alunos vão juntos ao Congresso da Sociedade Brasileira de Computação, em Curitiba, e conseguem contas de rede e Wi-Fi com o PESC.'],src:S.pc+' · '+S.hc},
- {id:'g2',k:'lamp',x:19,y:14,on:false,icon:'lamp',room:'gremio',year:'2014 a 2019 · apagado',title:'O grêmio se apaga',
-  body:['Os fundadores saem para intercâmbio pelo Ciência sem Fronteiras e se formam. Os problemas que motivaram o grêmio estavam resolvidos, e ninguém assume.'],src:S.pc+' · '+S.px},
- {id:'g3',k:'lamp',x:21,y:11,on:true,icon:'lamp',room:'gremio',year:'2019 · aceso',title:'A primeira refundação',
-  body:['Alunos releem o estatuto antigo, fazem eleição por formulário com o DRE de cada um e marcam reuniões com a coordenação.','As pautas: reformular a grade, flexibilizar eletivas e reconhecer o aluno que trabalha. A gestão também recebe os calouros e cria a Wiki de ECI.'],src:S.px+' · '+S.wiki},
- {id:'g4',k:'lamp',x:27,y:14,on:false,icon:'lamp',room:'gremio',year:'2020 a 2023 · apagado',title:'A pandemia',
-  body:['Sem campus, sem grêmio. As aulas viram remotas e a organização estudantil para.'],src:S.px},
- {id:'g5',k:'lamp',x:29,y:11,on:true,icon:'lamp',room:'gremio',year:'2023 · aceso até hoje',title:'A segunda refundação',
-  body:['O PESC cede uma sala aos alunos da graduação. Para cuidar da chave, dos horários e das regras, os alunos refundam o grêmio com um novo estatuto.','Desta vez a aposta é na convivência: salinha, jogos, vôlei, pelada da ECI e uma caneca. Uma cultura em comum para manter a luz acesa sem precisar de crise.'],src:S.ps+' · '+S.ln},
- {id:'g6',k:'frame',x:20,y:8,icon:'quote',room:'gremio',title:'O vaga-lume',quote:true,
-  body:['“O grêmio teve uma existência cíclica. Ele era meio vaga-lume: ligava, desligava, ligava, desligava.”','Três entrevistados, de épocas diferentes, contaram a mesma história sem combinar.'],src:S.hc+', coordenador 2012–2014'},
- {id:'g7',k:'frame',x:27,y:8,icon:'quote',room:'gremio',title:'Por que ele volta',quote:true,
-  body:['“Se não tem ninguém para tocar o grêmio, é porque ele não faz sentido. Se alguém volta a tocar, é porque houve necessidade de novo.”','O grêmio é uma entidade informal. Quem representa a ECI oficialmente é o CAENG, centro acadêmico de quase todas as engenharias da Poli. O grêmio cuida do que o CAENG não alcança: os problemas de um curso pequeno e a integração da turma.'],src:'Um dos fundadores de 2012, lembrado por Pedro Cruz · '+S.wiki},
- // FEITO POR ALUNOS
- {id:'a1',k:'ped',x:4,y:8,icon:'graph',room:'alunos',year:'2017',title:'O Fluxograma da Grade',
-  body:['Um aluno da ECI, Carlos Eduardo Marciano, cria um fluxograma interativo para cada um acompanhar sua trajetória na grade, com os pré-requisitos de cada disciplina.','O projeto passou de turma em turma e continua no ar em gremio-eci.github.io/grade.'],src:'Repositório gremio-eci/grade'},
- {id:'a2',k:'frame',x:4,y:3,icon:'screen',room:'alunos',year:'janeiro de 2020',title:'A Wiki de ECI',
-  body:['O grêmio de 2019 lança um site colaborativo com matérias, professores, tutoriais e dicas de sobrevivência no Fundão.','O curso já tinha tido uma wiki antes. Ela sumiu quando o servidor que a hospedava foi desligado. Por isso a nova foi feita no GitHub, sem depender de ninguém manter um servidor ligado.'],src:S.wiki+' (README)'},
- {id:'a3',k:'frame',x:8,y:3,icon:'git',room:'alunos',year:'24 a 26 de abril de 2020',title:'A Editatona',
-  body:['Em plena quarentena, alunos escrevem a wiki juntos pela internet, depois de uma aula de git ao vivo.','O prêmio para quem mais contribuísse: adesivos e uma tampa de câmera.'],src:S.wiki+', página “Editatona Wiki 2020”'},
- {id:'a4',k:'ped',x:8,y:8,icon:'board',room:'alunos',title:'A protoboard herdada',
-  body:['Circuitos Lógicos, no primeiro período, é uma das poucas matérias que exigem material comprado: uma protoboard grande e vários circuitos integrados.','A tradição é pegar emprestado de quem já cursou e, no fim, passar adiante. A wiki ensina até a montar uma protoboard grande juntando três pequenas, que sai mais barato.'],src:S.wiki},
- {id:'a5',k:'ped',x:4,y:12,icon:'mail',room:'alunos',title:'A lenda do SAIR',
-  body:['Uma longa discussão na lista de e-mails de todos os alunos da Poli terminou com alguém escrevendo “para sair dessa lista envie SAIR”.','Centenas de alunos responderam “SAIR” para todo mundo. Ninguém saiu. Desde então, o envio para a lista inteira foi limitado. De vez em quando, alguém ainda tenta.'],src:S.wiki},
- {id:'a6',k:'ped',x:8,y:12,icon:'tray',room:'alunos',title:'A fila do bandejão',tag:'em investigação',
-  body:['Diz a lenda que, depois da primeira prova de Cálculo I, a fila do bandejão cai pela metade.','Ninguém mediu ainda. Há um formando querendo testar a hipótese.'],src:S.ln},
- // VOZES
- {id:'v1',k:'npc',x:38,y:6,c:['#C9784A','#3A3A48','#2B1E16'],room:'vozes',title:'Henrique Cukierman',year:'professor de Computadores e Sociedade desde 2006 · coordenador 2012–2014',quote:true,
-  body:['“Jogo é um tripé: o pessoal da computação faz a máquina, o de Belas Artes faz o design, o de Letras faz o roteiro. Eu queria os três na mesma sala.”','“Vocês têm que ter uma capacidade política de proposição, de contestação, de negociação.”'],src:S.hc+', 09/10/2026'},
- {id:'v2',k:'npc',x:43,y:6,c:['#4A7BC9','#2A2F3E','#1A1A1A'],room:'vozes',title:'Pedro Cruz',year:'aluno desde 2010 · doutor pelo GTA/COPPE · hoje professor do curso',quote:true,
-  body:['“A ECI é feita para você produzir software de qualidade. Não dá para fazer isso sem entender como ele vai ser executado. E o software existe para atender seres humanos.”','“O professor tem que ser um sedutor. Tem que entender o anseio de quem quer aprender e seduzir essa pessoa a aprender.”'],src:S.pc+', 06/11/2026'},
- {id:'v3',k:'npc',x:38,y:10,c:['#5BB38A','#33384A','#3B2A1E'],room:'vozes',title:'Pedro Xavier',year:'ingresso 2018 · formado 2023 · refundou o grêmio em 2019',quote:true,
-  body:['“Faculdade serve para isso: criar comunidade. Até hoje a galera que estudou junto se indica e trabalha junto.”','O conselho dele para calouros: as melhores iniciações científicas começam quando você procura o professor e diz “quero entender mais disso”.'],src:S.px+', 04/11/2026'},
- {id:'v4',k:'npc',x:43,y:10,c:['#D9B44A','#2E3342','#1E1A16'],room:'vozes',title:'Pedro Siqueira',year:'ingresso 2019 · formado 2025 · presidente do grêmio 2023–24',quote:true,
-  body:['“Hoje o código ficou fácil de gerar e virou commodity. O diferencial é saber depurar, construir e arquitetar um sistema complexo de verdade, e isso a gente aprende muito bem na ECI.”','“Você vai aprender todas as bases da computação e um pouco de cada área.”'],src:S.ps},
- {id:'v5',k:'npc',x:40,y:14,c:['#B05BC9','#2B3040','#2A1D14'],room:'vozes',title:'Leonardo Nunes',year:'ingresso 2022 · formando · ajudou a escrever o estatuto de 2023',quote:true,
-  body:['“É um curso modernoso num lugar jurássico. Ensina computação raiz, e cada um constrói a sua própria carreira.”','“Antes de ser computação e informação, é um curso de engenharia.”'],src:S.ln+', 27/10/2026'},
- // SALINHA
- {id:'s1',k:'frame',x:21,y:1,icon:'key',room:'salinha',year:'2023',title:'Uma sala para os alunos',
-  body:['O PESC cede uma sala ociosa para os alunos da graduação. Antes de se firmar, ela quase foi parar no Bloco I.','Gerir a chave, os horários e as regras da salinha foi o motivo da refundação do grêmio em 2023.'],src:S.ps+' · '+S.ln},
- {id:'s2',k:'ped',x:27,y:4,icon:'mug',room:'salinha',title:'A caneca da ECI',
-  body:['Junto com a salinha vieram os símbolos: caneca, vôlei, pelada da ECI.','Pode parecer pouco, mas é a aposta da geração de 2023: identidade em comum mantém o grêmio vivo mesmo quando não há crise.'],src:S.ps+' · '+S.ln},
- {id:'s3',k:'ped',x:20,y:4,icon:'list',room:'salinha',title:'O que os veteranos queriam ter sabido',
-  body:['Vá atrás do professor para fazer iniciação científica. Sua turma é sua rede: estágios vêm de indicação. A base de computação vale mais na era da IA.','Saia do Bloco H, coma no bandejão central. Herde a protoboard. Use o Fluxograma, a Wiki e o Polimail. Muitas matérias só abrem uma vez por ano: planeje a grade.'],src:'Entrevistas e '+S.wiki},
- {id:'s4',k:'frame',x:25,y:1,icon:'shield',room:'salinha',title:'A lacuna que os alunos apontam',
-  body:['Alunos e egressos citam a ausência de uma disciplina de segurança da informação como a maior falta da grade atual.','É uma das pautas possíveis para a próxima reforma curricular.'],src:S.ps+' · '+S.ln}
-];
+const OBJ=(window.ACERVO&&window.ACERVO.pecas)||[]; // conteúdo em acervo/pecas.js
 const decor=[ // objetos que só ocupam espaço
   {k:'bench',x:24,y:12},{k:'plant',x:18,y:22},{k:'plant',x:29,y:22},{k:'sofa',x:22,y:5},{k:'table',x:24,y:4},{k:'plant',x:2,y:21},{k:'plant',x:45,y:21},{k:'plant',x:36,y:4},{k:'plant',x:45,y:15}
 ];
@@ -387,7 +304,7 @@ const has3D=(()=>{try{if(typeof THREE==='undefined')return false;const c=documen
 let renderer,scene,camera,hemi,sun,pLight,player,camReady=false,lastNear=null;
 const WH=1.0;
 const FLOOR3={hall:'#56608C',fund:'#3D63B0',casas:'#6650A8',gremio:'#1E2440',alunos:'#2C8068',vozes:'#94497A',salinha:'#A8743A'};
-const objG={}, objOuts={}, objMark={}, flies3=[];
+const objG={}, objOuts={}, objMark={}, flies3=[], glows=[];
 let GRAD,OUT,HL,GLASS,GLOW,LOGO;
 const matCache={};
 function toon(color,extra){const k=color+(extra?JSON.stringify(extra):'');if(!matCache[k])matCache[k]=new THREE.MeshToonMaterial(Object.assign({color:new THREE.Color(color),gradientMap:GRAD},extra||{}));return matCache[k]}
@@ -506,7 +423,7 @@ function build3D(){
         const gb=new THREE.BoxGeometry(.54,.5,.54);const glass=new THREE.Mesh(gb,GLASS);glass.position.set(0,.95,0);grp.add(glass);
         const edges=new THREE.LineSegments(new THREE.EdgesGeometry(gb),new THREE.LineBasicMaterial({color:0x0B0E18}));edges.position.copy(glass.position);grp.add(edges);
         const ic=sprite(iconTex(o.icon),.44,.44,grp,0,.95,0);grp.userData.icon=ic;
-        const h=sprite(GLOW,1.1,1.1,grp,0,.95,0,true);h.material.color=new THREE.Color(0x7F9BFF);h.material.opacity=.35;
+        const h=sprite(GLOW,1.1,1.1,grp,0,.95,0,true);h.material.color=new THREE.Color(0x7F9BFF);h.material.opacity=.35;glows.push(h);
         markY=1.4;
       }
     }
@@ -729,7 +646,19 @@ function begin(){
 }
 $('#enter').addEventListener('click',begin);
 updateCount();
-if(has3D){build3D();requestAnimationFrame(loop)}else{noGL()}
+/* qualidade gráfica: "leve" desliga sombras, brilhos, vaga-lumes e luzes das lanternas */
+const weak=coarse&&((navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4);
+function setQuality(q){
+  store.set('museu-eci-q',q);const lo=q==='leve';
+  $('#qBtn').textContent='GRÁFICOS: '+(lo?'LEVES':'COMPLETOS');
+  if(!renderer)return;
+  renderer.setPixelRatio(lo?1:Math.min(window.devicePixelRatio||1,coarse?1.5:2));resize3D();
+  sun.castShadow=!lo;
+  glows.forEach(s=>s.visible=!lo);flies3.forEach(f=>f.s.visible=!lo);
+  OBJ.forEach(o=>{const u=objG[o.id].userData;if(u.light)u.light.visible=!lo;if(u.halo)u.halo.visible=!lo});
+}
+$('#qBtn').addEventListener('click',()=>setQuality((store.get('museu-eci-q')||'completo')==='leve'?'completo':'leve'));
+if(has3D){build3D();setQuality(store.get('museu-eci-q')||(weak?'leve':'completo'));requestAnimationFrame(loop)}else{noGL()}
 function noGL(){$('#start .card').innerHTML='<h1>Museu da ECI<span>Engenharia de Computação e Informação · UFRJ</span></h1><p>Seu navegador ou aparelho não conseguiu abrir o museu em 3D.</p><p>Você pode ler todo o conteúdo no modo leitura.</p><div class="row"><span></span><a class="pbtn" href="leitura/index.html" style="text-decoration:none">Abrir modo leitura</a></div>'}
 })();
 </script>
