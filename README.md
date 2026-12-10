@@ -4,6 +4,7 @@ Museu virtual em 3D sobre a história da **Engenharia de Computação e Informa�
 
 - **Jogar:** https://luizcavalini.github.io/CS-ECI/
 - **Modo leitura** (sem jogo, com linha do tempo, decodificador de disciplinas e quiz): https://luizcavalini.github.io/CS-ECI/leitura/
+- **Relatório do projeto** (PDF, normas ABNT): [`docs/relatorio-museu-eci.pdf`](docs/relatorio-museu-eci.pdf)
 
 ## Como funciona
 
@@ -18,6 +19,7 @@ acervo/mural.js         lista de fotos do mural das turmas (fotos em acervo/foto
 jogos/                  xadrez e fliperama da Salinha
 vendor/                 three.min.js (r128)
 wiki/                   rascunhos de páginas para a Wiki de ECI
+docs/                   relatório do projeto prático (PDF)
 ```
 
 ## Salinha
