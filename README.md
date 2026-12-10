@@ -22,7 +22,7 @@ wiki/                   rascunhos de páginas para a Wiki de ECI
 
 ## Salinha
 
-A Sala 6 imita a salinha de verdade: dá para sentar no sofá, pegar um café, jogar xadrez (contra um bot ou entre duas pessoas no mesmo aparelho), jogar o fliperama *Duelo no Bloco H* e ver o mural com as fotos das turmas. Para pôr uma foto no mural, coloque o arquivo em `acervo/fotos/` e registre-o em `acervo/mural.js`.
+A Sala 6 imita a salinha de verdade: dá para sentar no sofá, pegar um café, jogar xadrez (contra um bot ou entre duas pessoas no mesmo aparelho), jogar o fliperama *Torneio Neon* (luta entre quatro personagens originais) e ver o mural com as fotos das turmas. Para pôr uma foto no mural, coloque o arquivo em `acervo/fotos/` e registre-o em `acervo/mural.js`.
 
 **Para corrigir ou acrescentar conteúdo, edite só os arquivos em `acervo/`.** O cabeçalho de cada arquivo explica os campos. Não é preciso mexer no código do jogo.
 
